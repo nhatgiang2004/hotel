@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<?!= include('Css'); ?>
+</head>
+<body>
+<script>
+/* T\u1ef1 ch\u1ea9n \u0111o\u00e1n: n\u1ebfu sau 12 gi\u00e2y trang v\u1eabn ch\u01b0a ch\u1ea1y, hi\u1ec7n l\u00fd do thay v\u00ec treo \u1edf "\u0110ang t\u1ea3i\u2026" */
+window.__errs = [];
+window.onerror = function (msg, src, line, col) {
+  var t = '';
+  try { var sc = document.getElementsByTagName('script'), parts = []; for (var i = 0; i < sc.length; i++) { var L = (sc[i].text || '').split('\n'); if (L[line - 1]) parts.push('[' + i + '] ' + L[line - 1].slice(Math.max(0, (col || 0) - 50), (col || 0) + 50)); } t = parts.join(' | '); } catch (e) {}
+  window.__errs.push(msg + (line ? ' (d\u00f2ng ' + line + ', c\u1ed9t ' + (col || '?') + ')' : '') + (t ? ' \u2192 ' + t : ''));
+};
+setTimeout(function () {
+  if (window.__booted) return;
+  var r = document.getElementById('root') || document.getElementById('g');
+  if (!r) return;
+  var ok = typeof window.__scriptEnd !== 'undefined';
+  var hasRun = typeof google !== 'undefined' && google.script && google.script.run;
+  var li = [];
+  if (!ok) li.push('N\u1ed9i dung file <b>Khach</b> trong Apps Script ch\u01b0a \u0111\u1ea7y \u0111\u1ee7 (d\u00e1n thi\u1ebfu). M\u1edf l\u1ea1i file, x\u00f3a h\u1ebft, d\u00e1n l\u1ea1i to\u00e0n b\u1ed9; d\u00f2ng cu\u1ed1i c\u00f9ng ph\u1ea3i l\u00e0 <code>&lt;/html&gt;</code>. L\u01b0u, r\u1ed3i <b>Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi \u2192 Tri\u1ec3n khai</b>.');
+  if (!hasRun) li.push('Trang kh\u00f4ng \u0111\u01b0\u1ee3c m\u1edf qua link \u1ee9ng d\u1ee5ng web c\u1ee7a Apps Script. H\u00e3y d\u00f9ng link d\u1ea1ng <code>https:&#47;&#47;script.google.com/macros/s/\u2026/exec</code>.');
+  li.push('\u0110\u00e3 s\u1eeda code nh\u01b0ng ch\u01b0a t\u1ea1o <b>phi\u00ean b\u1ea3n m\u1edbi</b> khi tri\u1ec3n khai, n\u00ean link v\u1eabn ch\u1ea1y code c\u0169.');
+  li.push('\u0110ang m\u1edf trong tr\u00ecnh duy\u1ec7t c\u1ee7a Zalo/Facebook ho\u1eb7c tr\u00ecnh duy\u1ec7t qu\u00e1 c\u0169: h\u00e3y m\u1edf b\u1eb1ng Chrome ho\u1eb7c Safari.');
+  li.push('Tr\u00ecnh duy\u1ec7t \u0111ang \u0111\u0103ng nh\u1eadp nhi\u1ec1u t\u00e0i kho\u1ea3n Google c\u00f9ng l\u00fac: th\u1eed m\u1edf link trong c\u1eeda s\u1ed5 \u1ea9n danh.');
+  r.innerHTML = '<div style="max-width:620px;margin:40px auto;padding:20px;font:15px/1.6 system-ui,sans-serif;background:#fff;border:1px solid #d3dddd;border-radius:12px;color:#10292c">' +
+    '<h2 style="margin:0 0 8px;font-size:18px">Trang ch\u01b0a kh\u1edfi \u0111\u1ed9ng \u0111\u01b0\u1ee3c</h2><div>Nguy\u00ean nh\u00e2n th\u01b0\u1eddng g\u1eb7p:</div><ol style="padding-left:20px">' + li.map(function (x) { return '<li style="margin:6px 0">' + x + '</li>'; }).join('') + '</ol>' +
+    (window.__errs.length ? '<div style="margin-top:10px;font-size:13px;color:#b03a2e"><b>L\u1ed7i ghi nh\u1eadn:</b><br>' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</div>' : '') +
+    '<div style="margin-top:12px;font-size:13px;color:#4a6265">C\u00f3 th\u1ec3 ch\u1ea1y h\u00e0m <b>kiemTra</b> trong Apps Script \u0111\u1ec3 t\u1ef1 ki\u1ec3m tra c\u00e0i \u0111\u1eb7t.</div></div>';
+}, 12000);
+</script>
+<div class="guest" id="g"><div class="sub">&#x110;ang t&#x1ea3;i&#x2026;</div></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+'use strict';
+/* Trang kh\u00e1ch t\u1ef1 \u0111\u1eb7t ph\u00f2ng */
+const NAV_ICON = {
+  'tong-quan': '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  'so-do': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4"/><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/>',
+  lich: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3v3H8z"/>',
+  'dat-phong': '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8 12h8M8 16h5"/>',
+  'tam-tru': '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2.2"/><path d="M5 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 14h3"/>',
+  ota: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
+  'bao-cao': '<path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/>',
+  'cai-dat': '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  'nhan-vien': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.3-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/>',
+  'nhat-ky': '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>',
+};
+const navIcon = k => `<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NAV_ICON[k] || ''}</svg>`;
+let LOGO_N = 0;
+function logoSvg(size) {
+  const id = 'lg' + (++LOGO_N);
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a89e"/><stop offset=".55" stop-color="#0b6e75"/><stop offset="1" stop-color="#2a5db0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vnd = n => Math.round(n || 0).toLocaleString('vi-VN') + ' \u20ab';
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addD = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const nights = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const fmtD = s => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); }
+function api(method, url, body) {
+  const qi = url.indexOf('?'), path = qi < 0 ? url : url.slice(0, qi), query = {};
+  if (qi >= 0) url.slice(qi + 1).split('&').forEach(kv => { if (!kv) return; const i = kv.indexOf('='); const k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)); query[k] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/[+]/g, ' ')); });
+  const u = { pathname: path };
+  return new Promise((resolve, reject) => {
+    const ok = s => { let r; try { r = JSON.parse(s); } catch (e) { return reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i')); } r.ok ? resolve(r.data) : reject(new Error(r.error || 'C\u00f3 l\u1ed7i x\u1ea3y ra, vui l\u00f2ng th\u1eed l\u1ea1i')); };
+    if (STATIC_API) fetch(STATIC_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: '', method, path: u.pathname, query, body: body || null }), redirect: 'follow', cache: 'no-store' }).then(x => x.text()).then(ok, () => reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i')));
+    else google.script.run.withSuccessHandler(ok).withFailureHandler(() => reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i'))).rpc('', method, u.pathname, query, body || null);
+  });
+}
+
+let INFO, G, AV = null, DONE = null, seq = 0;
+
+function minPrice(p) {
+  const prices = [];
+  p.units.forEach(u => { if (p.kind !== 'room' && u.priceWhole) prices.push(['c\u0103n', u.priceWhole]); if (p.kind !== 'whole') u.rooms.forEach(r => r.price && prices.push(['ph\u00f2ng', r.price])); });
+  if (!prices.length) return '';
+  const m = prices.reduce((a, b) => (b[1] < a[1] ? b : a));
+  return `T\u1eeb ${vnd(m[1])} / ${m[0]} / \u0111\u00eam`;
+}
+const propOf = id => INFO.properties.find(p => p.id === id);
+const modeOf = (p, m) => (p.kind === 'whole' ? 'whole' : p.kind === 'room' ? 'room' : (m === 'whole' ? 'whole' : 'room'));
+const word = m => (m === 'whole' ? 'c\u0103n' : 'ph\u00f2ng');
+const STATIC_API = '';
+const PARAMS = STATIC_API ? Object.fromEntries(new URLSearchParams(location.search)) : <?!= JSON.stringify(params) ?>;
+const BASE_URL = <?!= JSON.stringify(baseUrl).split('/').join('\\/') ?>;
+const homeUrl = () => INFO.siteUrl || (BASE_URL + '?trang=web');
+/* S\u1ee9c ch\u1ee9a d\u1ef1 ki\u1ebfn: m\u1ed7i ph\u00f2ng/c\u0103n theo s\u1ee9c ch\u1ee9a khai b\u00e1o trong C\u00e0i \u0111\u1eb7t (m\u1eb7c \u0111\u1ecbnh 2 ng\u01b0\u1eddi/ph\u00f2ng) */
+function capOfLine(l) {
+  const p = propOf(l.propertyId); if (!p) return 0;
+  const units = p.units.filter(u => u.rooms.length), avg = a => (a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : 0);
+  if (l.mode === 'whole') return l.qty * avg(units.map(u => u.rooms.reduce((s, r) => s + (r.cap || 2), 0)));
+  return l.qty * avg([].concat(...units.map(u => u.rooms.map(r => r.cap || 2))));
+}
+function expectedAdults() { return G.lines.reduce((s, l) => s + capOfLine(l), 0); }
+function adultTip() {
+  const t = $('#g-tip'); if (!t) return;
+  const est = expectedAdults(), n = G.lines.reduce((s, l) => s + l.qty, 0), ad = +($('#g-ad') || {}).value || 0, ch = +($('#g-ch') || {}).value || 0;
+  if (!est) { t.textContent = ''; return; }
+  t.className = 'gtip' + (ad + ch > est ? ' warn' : '');
+  t.innerHTML = `D\u1ef1 ki\u1ebfn <b>${est} ng\u01b0\u1eddi l\u1edbn</b> cho ${n} c\u0103n/ph\u00f2ng \u0111\u00e3 ch\u1ecdn` + (ad + ch > est ? ` \u00b7 \u0111ang v\u01b0\u1ee3t s\u1ee9c ch\u1ee9a ${ad + ch - est} ng\u01b0\u1eddi, c\u01a1 s\u1edf c\u00f3 th\u1ec3 ph\u1ee5 thu th\u00eam ng\u01b0\u1eddi ho\u1eb7c g\u1ee3i \u00fd th\u00eam ph\u00f2ng` : '') + (G.adManual && ad !== est ? ` \u00b7 <button type="button" id="g-adreset">D\u00f9ng s\u1ed1 d\u1ef1 ki\u1ebfn</button>` : '');
+  const r = $('#g-adreset'); if (r) r.onclick = () => { G.adManual = false; $('#g-ad').value = est; adultTip(); };
+}
+function newLine(pid) { const p = propOf(pid) || INFO.properties[0]; return { propertyId: p.id, mode: modeOf(p, 'whole'), qty: 1 }; }
+
+async function check() {
+  const my = ++seq; AV = null;
+  if (!G.lines.length) { draw(); return; }
+  draw();
+  if (!(G.checkOut > G.checkIn) || !G.lines.length) { AV = null; draw(); return; }
+  try {
+    const r = await api('POST', '/api/public/availability', { checkIn: G.checkIn, checkOut: G.checkOut, lines: G.lines });
+    if (my !== seq) return; AV = r; draw();
+  } catch (e) { if (my === seq) { AV = { error: e.message }; draw(); } }
+}
+
+function saved() {
+  const v = id => ($('#' + id) ? $('#' + id).value : '');
+  return { name: v('g-name'), phone: v('g-phone'), ad: v('g-ad') || G.initAd || 2, ch: v('g-ch') || G.initCh || 0, note: v('g-note'), email: v('g-email') };
+}
+
+function drawDone() {
+  const b = INFO.business, d = DONE;
+  $('#g').innerHTML = `<div class="hero">${logoSvg(52)}<span class="src">${esc(b.name)} \u00b7 ${esc(b.address)}</span><a class="btn pri exittop" id="exit2" href="${esc(homeUrl())}" target="_top">\u2715 Tho\u00e1t</a><h1>\u0110\u00e3 nh\u1eadn y\u00eau c\u1ea7u \u0111\u1eb7t ph\u00f2ng</h1>
+  <div class="sub">M\u00e3 y\u00eau c\u1ea7u: <span class="code">${esc(d.groupCode)}</span>. Nh\u00e2n vi\u00ean s\u1ebd x\u1ebfp ph\u00f2ng v\u00e0 g\u1ecdi l\u1ea1i s\u1ed1 ${esc(d.phone)} \u0111\u1ec3 x\u00e1c nh\u1eadn${b.phone ? `, ho\u1eb7c qu\u00fd kh\u00e1ch g\u1ecdi ${esc(b.phone)}` : ''}.</div></div>
+  <div class="panel"><div class="tablewrap"><table><thead><tr><th>N\u01a1i \u1edf</th><th>S\u1ed1 l\u01b0\u1ee3ng</th><th class="num">T\u1ea1m t\u00ednh</th></tr></thead><tbody>
+  ${d.lines.map(l => `<tr><td>${esc(l.propertyName)}<br><span class="muted code">${esc(l.code)}</span></td><td>${l.qty} ${word(l.mode)}${propOf(l.propertyId) && propOf(l.propertyId).kind === 'mixed' ? (l.mode === 'whole' ? ' (nguy\u00ean c\u0103n)' : ' (ph\u00f2ng l\u1ebb)') : ''}</td><td class="num">${vnd(l.total)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <dl class="dl"><dt>Th\u1eddi gian</dt><dd>${fmtD(d.checkIn)} (${esc(b.checkInTime)}) \u2192 ${fmtD(d.checkOut)} (${esc(b.checkOutTime)})</dd><dt>T\u1ed5ng t\u1ea1m t\u00ednh</dt><dd><b>${vnd(d.total)}</b></dd></dl></div>
+  ${d.deposit > 0 && INFO.hasBank ? `<div class="panel"><h2>\u0110\u1eb7t c\u1ecdc ${INFO.depositPct}% \u0111\u1ec3 gi\u1eef ch\u1ed7: ${vnd(d.deposit)}</h2>
+    <div class="qrbox"><div class="qr" id="qrdep">\u0110ang t\u1ea1o m\u00e3\u2026</div><dl class="dl" style="grid-template-columns:110px minmax(0,1fr)" id="bankinfo"></dl></div>
+    <div class="sub">Qu\u00e9t m\u00e3 b\u1eb1ng \u1ee9ng d\u1ee5ng ng\u00e2n h\u00e0ng, s\u1ed1 ti\u1ec1n v\u00e0 n\u1ed9i dung \u0111\u00e3 \u0111i\u1ec1n s\u1eb5n. Y\u00eau c\u1ea7u \u0111\u01b0\u1ee3c gi\u1eef sau khi ch\u00fang t\u00f4i x\u00e1c nh\u1eadn \u0111\u00e3 nh\u1eadn c\u1ecdc.</div></div>` : ''}
+  <div class="row end"><button class="btn" id="again">\u0110\u1eb7t th\u00eam</button><a class="btn pri" id="exit" href="${esc(homeUrl())}" target="_top">Tho\u00e1t v\u1ec1 trang ch\u1ee7</a></div>`;
+  $('#again').onclick = () => { DONE = null; G.lines = []; check(); };
+  const qd = $('#qrdep');
+  if (qd) api('GET', `/api/public/qr.svg?code=${encodeURIComponent(d.groupCode)}&t=${encodeURIComponent(d.token)}`).then(r => { qd.innerHTML = r.svg; }).catch(e => { qd.textContent = e.message; });
+  const bi = $('#bankinfo');
+  if (bi) api('GET', '/api/public/bank').then(k => { bi.innerHTML = `<dt>Ng\u00e2n h\u00e0ng</dt><dd>${esc(k.bankName)}</dd><dt>S\u1ed1 t\u00e0i kho\u1ea3n</dt><dd class="code">${esc(k.acc)}</dd><dt>Ch\u1ee7 t\u00e0i kho\u1ea3n</dt><dd>${esc(k.name)}</dd><dt>N\u1ed9i dung</dt><dd class="code">${esc(d.groupCode)}</dd>`; }).catch(() => {});
+}
+
+function draw() {
+  if (DONE) return drawDone();
+  const b = INFO.business, n = nights(G.checkIn, G.checkOut), keep = saved();
+  if (!G.adManual && expectedAdults()) keep.ad = expectedAdults();
+  const res = AV && AV.lines ? AV.lines : [];
+  const lineHtml = (l, i) => {
+    const p = propOf(l.propertyId), r = res[i];
+    let status = '<span class="muted">\u0110ang ki\u1ec3m tra\u2026</span>';
+    if (AV && AV.error) status = `<span class="bad-t">${esc(AV.error)}</span>`;
+    else if (r) status = r.ok ? `<span class="ok-t">C\u00f2n tr\u1ed1ng ${r.available} ${word(r.mode)}</span> \u00b7 <b>${vnd(r.total)}</b>` : `<span class="bad-t">${r.available ? `Ch\u1ec9 c\u00f2n ${r.available} ${word(r.mode)} tr\u1ed1ng` : '\u0110\u00e3 k\u00edn trong kho\u1ea3ng ng\u00e0y n\u00e0y'}</span>`;
+    return `<div class="gline">
+      <label>N\u01a1i \u1edf<select data-l="${i}" data-k="propertyId">${INFO.properties.map(x => `<option value="${x.id}" ${x.id === l.propertyId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      ${p.kind === 'mixed' ? `<label>H\u00ecnh th\u1ee9c<span class="seg"><button type="button" data-l="${i}" data-m="whole" class="${l.mode === 'whole' ? 'on' : ''}">Nguy\u00ean c\u0103n</button><button type="button" data-l="${i}" data-m="room" class="${l.mode === 'room' ? 'on' : ''}">Ph\u00f2ng l\u1ebb</button></span></label>` : `<label>H\u00ecnh th\u1ee9c<input disabled value="${p.kind === 'whole' ? 'Nguy\u00ean c\u0103n' : 'Theo ph\u00f2ng'}"></label>`}
+      <label>S\u1ed1 ${word(l.mode)}<span class="step"><button type="button" data-l="${i}" data-q="-1" aria-label="B\u1edbt">\u2212</button><b>${l.qty}</b><button type="button" data-l="${i}" data-q="1" aria-label="Th\u00eam">+</button></span></label>
+      <div class="gst">${status}</div>
+      <button type="button" class="x" data-rm="${i}" aria-label="X\u00f3a d\u00f2ng">\u00d7</button>
+    </div>`;
+  };
+  const ok = AV && !AV.error && AV.ok && G.lines.length;
+  $('#g').innerHTML = `<div class="hero">${logoSvg(52)}<span class="src">${esc(b.name)} \u00b7 ${esc(b.address)}</span><h1>\u0110\u1eb7t ph\u00f2ng tr\u1ef1c tuy\u1ebfn</h1>
+  <div class="sub">Ch\u1ecdn ng\u00e0y, ch\u1ecdn m\u1ed9t ho\u1eb7c nhi\u1ec1u n\u01a1i \u1edf v\u00e0 s\u1ed1 l\u01b0\u1ee3ng c\u0103n/ph\u00f2ng, r\u1ed3i g\u1eedi y\u00eau c\u1ea7u. Nh\u00e2n vi\u00ean s\u1ebd x\u1ebfp ph\u00f2ng c\u1ee5 th\u1ec3 v\u00e0 x\u00e1c nh\u1eadn v\u1edbi qu\u00fd kh\u00e1ch.${b.phone ? ` H\u1ed7 tr\u1ee3: ${esc(b.phone)}` : ''}</div></div>
+  <div class="props">${INFO.properties.map(x => `<button type="button" class="prop ${G.lines.some(l => l.propertyId === x.id) ? 'on' : ''}" data-p="${x.id}" aria-pressed="${G.lines.some(l => l.propertyId === x.id)}"><span class="pck">${G.lines.some(l => l.propertyId === x.id) ? '\u2713 \u0110\u00e3 ch\u1ecdn' : '+ Ch\u1ecdn'}</span><b>${esc(x.name)}</b><span>${esc(x.description || '')}</span><span class="price">${minPrice(x)}</span></button>`).join('')}</div>
+  <form class="panel" id="gf">
+   <div class="fg"><label>Nh\u1eadn ph\u00f2ng (t\u1eeb ${esc(b.checkInTime)})<input type="date" id="g-in" value="${G.checkIn}" min="${INFO.today}"></label><label>Tr\u1ea3 ph\u00f2ng (tr\u01b0\u1edbc ${esc(b.checkOutTime)})<input type="date" id="g-out" value="${G.checkOut}" min="${addD(G.checkIn, 1)}"></label></div>
+   <h2>Ph\u00f2ng / c\u0103n c\u1ea7n \u0111\u1eb7t</h2>
+   ${G.lines.length ? `<div class="glines">${G.lines.map(lineHtml).join('')}</div>` : '<div class="gempty"><b>Ch\u01b0a ch\u1ecdn n\u01a1i \u1edf.</b> B\u1ea5m v\u00e0o m\u1ed9t c\u01a1 s\u1edf \u1edf tr\u00ean, ho\u1eb7c b\u1ea5m n\u00fat b\u00ean d\u01b0\u1edbi \u0111\u1ec3 ch\u1ecdn.</div>'}
+   ${AV && !AV.error && !AV.ok && (AV.alternatives || []).length ? `<div class="alt"><b>C\u01a1 s\u1edf kh\u00e1c c\u00f2n ch\u1ed7 trong c\u00e1c ng\u00e0y n\u00e0y:</b>${AV.alternatives.map(x => `<button type="button" class="btn sm" data-alt="${x.propertyId}">+ ${esc(x.name)} \u00b7 c\u00f2n ${x.units ? x.units + ' c\u0103n' : ''}${x.units && x.rooms ? ', ' : ''}${x.rooms ? x.rooms + ' ph\u00f2ng' : ''}</button>`).join('')}</div>` : ''}
+   ${G.lines.length < 6 ? `<div><button type="button" class="btn ${G.lines.length ? '' : 'pri'}" id="addline">+ ${G.lines.length ? 'Th\u00eam n\u01a1i \u1edf ho\u1eb7c lo\u1ea1i ph\u00f2ng kh\u00e1c' : 'Ch\u1ecdn n\u01a1i \u1edf'}</button></div>` : ''}
+   <div class="fg"><label>H\u1ecd t\u00ean<input id="g-name" required value="${esc(keep.name)}" autocomplete="name"></label><label>S\u1ed1 \u0111i\u1ec7n tho\u1ea1i / Zalo<input id="g-phone" required inputmode="tel" value="${esc(keep.phone)}" autocomplete="tel"></label>
+   <div class="fg"><label>Ng\u01b0\u1eddi l\u1edbn<input type="number" id="g-ad" min="1" value="${esc(keep.ad)}"></label><label>Tr\u1ebb em<input type="number" id="g-ch" min="0" value="${esc(keep.ch)}"></label><div class="gtip" id="g-tip" style="grid-column:1/-1"></div></div>
+   <label>Email (kh\u00f4ng b\u1eaft bu\u1ed9c)<input id="g-email" type="email" value="${esc(keep.email)}" autocomplete="email"></label></div>
+   <label>Ghi ch\u00fa<input id="g-note" value="${esc(keep.note)}" placeholder="Gi\u1edd \u0111\u1ebfn d\u1ef1 ki\u1ebfn, y\u00eau c\u1ea7u v\u1ec1 ph\u00f2ng (t\u1ea7ng, view, gi\u01b0\u1eddng ph\u1ee5\u2026)"></label>
+   <div class="hp" aria-hidden="true"><label>Website<input id="g-web" tabindex="-1" autocomplete="off"></label></div>
+   <div class="total"><span class="muted">${n > 0 ? n + ' \u0111\u00eam' : ''} \u00b7 ${G.lines.reduce((s, l) => s + l.qty, 0)} c\u0103n/ph\u00f2ng \u00b7 t\u1ea1m t\u00ednh</span><b>${ok ? vnd(AV.total) : '\u2014'}</b></div>
+   <div class="row end">${G.lines.length ? '' : '<span class="muted">H\u00e3y ch\u1ecdn \u00edt nh\u1ea5t m\u1ed9t n\u01a1i \u1edf</span>'}<button class="btn pri" type="submit" ${ok ? '' : 'disabled'}>G\u1eedi y\u00eau c\u1ea7u \u0111\u1eb7t ph\u00f2ng</button></div>
+  </form>`;
+  document.querySelectorAll('[data-p]').forEach(x => x.onclick = () => {
+    const id = x.dataset.p;
+    if (G.lines.some(l => l.propertyId === id)) { G.lines = G.lines.filter(l => l.propertyId !== id); check(); return; }
+    if (G.lines.length >= 6) return toast('T\u1ed1i \u0111a 6 d\u00f2ng trong m\u1ed9t y\u00eau c\u1ea7u');
+    G.lines.push(newLine(id));
+    check();
+  });
+  document.querySelectorAll('select[data-l]').forEach(x => x.onchange = () => { const l = G.lines[+x.dataset.l], p = propOf(x.value); l.propertyId = p.id; l.mode = modeOf(p, l.mode); l.qty = 1; check(); });
+  document.querySelectorAll('[data-m]').forEach(x => x.onclick = () => { const l = G.lines[+x.dataset.l]; l.mode = x.dataset.m; l.qty = 1; check(); });
+  document.querySelectorAll('[data-q]').forEach(x => x.onclick = () => { const l = G.lines[+x.dataset.l]; l.qty = Math.max(1, Math.min(60, l.qty + +x.dataset.q)); check(); });
+  document.querySelectorAll('[data-rm]').forEach(x => x.onclick = () => { G.lines.splice(+x.dataset.rm, 1); check(); });
+  { const ad = $('#g-ad'), ch = $('#g-ch'); if (ad) ad.oninput = () => { G.adManual = true; adultTip(); }; if (ch) ch.oninput = adultTip; adultTip(); }
+  document.querySelectorAll('[data-alt]').forEach(x => x.onclick = () => { if (G.lines.length >= 6) return; G.lines.push(newLine(x.dataset.alt)); check(); });
+  const add = $('#addline');
+  if (add) add.onclick = () => { const used = G.lines.map(l => l.propertyId); const nx = INFO.properties.find(p => !used.includes(p.id)) || INFO.properties[0]; G.lines.push(newLine(nx.id)); check(); };
+  $('#g-in').onchange = e => { if (!e.target.value) return; G.checkIn = e.target.value; if (G.checkOut <= G.checkIn) G.checkOut = addD(G.checkIn, 1); check(); };
+  $('#g-out').onchange = e => { if (e.target.value > G.checkIn) G.checkOut = e.target.value; check(); };
+  $('#gf').onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '\u0110ang g\u1eedi\u2026';
+    try {
+      const r = await api('POST', '/api/public/book', { checkIn: G.checkIn, checkOut: G.checkOut, lines: G.lines,
+        guestName: $('#g-name').value, phone: $('#g-phone').value, email: $('#g-email').value, adults: $('#g-ad').value, children: $('#g-ch').value, note: $('#g-note').value, website: $('#g-web').value });
+      DONE = Object.assign({}, r, { phone: $('#g-phone').value });
+      draw(); window.scrollTo(0, 0);
+    } catch (err) { toast(err.message); check(); }
+  };
+}
+
+window.__booted = true;
+api('GET', '/api/public/info').then(info => {
+  INFO = info;
+  if (!document.querySelector('.backsite')) document.body.insertAdjacentHTML('afterbegin', `<a class="backsite" href="${esc(homeUrl())}" target="_top">\u2039 V\u1ec1 trang ch\u1ee7 ${esc(info.business.name || '')}</a>`);
+  if (!info.properties.length) { $('#g').innerHTML = `<div class="hero">${logoSvg(52)}<h1>\u0110\u1eb7t ph\u00f2ng tr\u1ef1c tuy\u1ebfn</h1><div class="note">Hi\u1ec7n ch\u01b0a m\u1edf \u0111\u1eb7t ph\u00f2ng tr\u1ef1c tuy\u1ebfn. Vui l\u00f2ng li\u00ean h\u1ec7 tr\u1ef1c ti\u1ebfp${info.business.phone ? ': ' + esc(info.business.phone) : '.'}</div></div>`; return; }
+  G = { checkIn: addD(info.today, 1), checkOut: addD(info.today, 2), lines: [] };
+  /* M\u1edf t\u1eeb website: \u0111i\u1ec1n s\u1eb5n c\u01a1 s\u1edf, ng\u00e0y, s\u1ed1 kh\u00e1ch */
+  { const P = PARAMS || {};
+    if (P.ci && P.ci >= info.today) G.checkIn = P.ci;
+    if (P.co && P.co > G.checkIn) G.checkOut = P.co; else if (G.checkOut <= G.checkIn) G.checkOut = addD(G.checkIn, 1);
+    if (P.p && propOf(P.p)) { const l = newLine(P.p); if (P.m === 'whole' || P.m === 'room') l.mode = modeOf(propOf(P.p), P.m); if (+P.q > 0) l.qty = Math.min(20, +P.q); G.lines.push(l); }
+    if (+P.ad > 0) { G.initAd = +P.ad; G.adManual = true; }
+    if (+P.ch >= 0 && P.ch !== '') G.initCh = +P.ch; }
+  draw(); check();
+}).catch(e => { $('#g').innerHTML = `<div class="note bad">Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c trang \u0111\u1eb7t ph\u00f2ng: ${esc(e.message)}</div>`; });
+
+window.__scriptEnd = true;
+</script>
+</body>
+</html>

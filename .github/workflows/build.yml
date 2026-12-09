@@ -1,0 +1,30 @@
+name: Tạo trang tĩnh từ gas/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gas/**'
+      - 'config.json'
+      - 'tools/build.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tạo index.html, dat-phong.html, goimon.html, version.json
+        run: python3 tools/build.py
+      - name: Lưu lại nếu có thay đổi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add index.html dat-phong.html goimon.html version.json manifest.webmanifest
+          if git diff --cached --quiet; then echo "Không có thay đổi"; else git commit -m "Tạo lại trang tĩnh từ gas/" && git push; fi
