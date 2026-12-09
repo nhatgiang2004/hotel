@@ -1280,4 +1280,17 @@ nav a.on{font-weight:800}
 .th-rec{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:13.5px;font-weight:800;color:#15803d;background:#e3f1e8;border-radius:999px;padding:5px 12px}
 .th-rec i{width:8px;height:8px;border-radius:50%;background:#15803d}
 @media (max-width:760px){.th-opts{grid-template-columns:1fr;gap:10px}.th-opt{min-height:78px;padding:14px 16px;gap:14px}.th-opt.on{padding:12.5px 14.5px}.th-strip{width:84px;height:40px}.th-nm{font-size:15.5px}}
+/* icon menu nhieu mau */
+[data-v="tong-quan"]{--ic:#2563eb}[data-v="so-do"]{--ic:#0d9488}[data-v="su-co"]{--ic:#ea580c}[data-v="nha-hang"]{--ic:#e11d48}[data-v="bep"]{--ic:#d97706}[data-v="lich"]{--ic:#7c3aed}[data-v="dat-phong"]{--ic:#0891b2}[data-v="tam-tru"]{--ic:#4f46e5}[data-v="ota"]{--ic:#0284c7}[data-v="phan-tich"]{--ic:#16a34a}[data-v="bao-cao"]{--ic:#9333ea}[data-v="website"]{--ic:#0ea5e9}[data-v="cai-dat"]{--ic:#64748b}[data-v="nhan-vien"]{--ic:#db2777}[data-v="nhat-ky"]{--ic:#a16207}
+nav a[data-v] .ni{box-sizing:content-box;width:18px;height:18px;padding:5px;stroke-width:2.1;border-radius:9px;flex:none;color:var(--ic);background:var(--ic);background:color-mix(in srgb,var(--ic) 13%,transparent)}
+nav a[data-v].on .ni{color:#fff;background:var(--ic);box-shadow:0 4px 10px -4px var(--ic)}
+@media (min-width:761px){
+.app.side-dark>.side nav a[data-v] .ni{color:color-mix(in srgb,var(--ic) 65%,#fff);background:color-mix(in srgb,var(--ic) 30%,rgba(255,255,255,.06))}
+.app.side-dark>.side nav a[data-v].on .ni{color:#fff;background:var(--ic)}
+}
+.dock a[data-v] .ni,.dock a[data-v].on .ni{color:var(--ic);background:none;box-shadow:none;padding:0;width:24px;height:24px;stroke-width:2.3}
+.dock a[data-v].on{background:var(--ic);background:color-mix(in srgb,var(--ic) 13%,transparent);color:var(--ic)}
+.ms-grid a[data-v] i{color:var(--ic);background:var(--ic);background:color-mix(in srgb,var(--ic) 13%,transparent)}
+.ms-grid a[data-v].on i{color:#fff;background:var(--ic)}
+.th-ph-dock span[data-v] .ni{color:var(--ic)}
 </style>

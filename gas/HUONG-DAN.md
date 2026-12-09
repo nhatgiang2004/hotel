@@ -77,6 +77,8 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 
 ## Giao diện điện thoại và màu chủ đạo
 
+**Biểu tượng menu nhiều màu:** mỗi chức năng có một màu riêng (Tổng quan xanh dương, Sơ đồ phòng xanh ngọc, Sự cố cam, Nhà hàng đỏ hồng, Màn hình bếp vàng cam, Lịch phòng tím, Đặt phòng xanh lơ, Khai báo lưu trú chàm, Booking/Agoda xanh trời, Phân tích xanh lá, Báo cáo tím, Cài đặt xám, Nhân viên hồng, Nhật ký nâu) ở thanh menu trái, thanh menu dưới và bảng Thêm. Mục đang mở có ô biểu tượng tô đặc màu.
+
 **Trên điện thoại** (màn hình hẹp):
 - Thanh trên cùng gọn: logo, tên trang đang mở, chuông thông báo và ảnh đại diện.
 - **Thanh menu dưới** (dock) nổi ở cuối màn hình, hiện các chức năng chính kèm số việc cần xử lý (đặt phòng chờ, sự cố, món QR, món bếp). Mục đang mở được tô màu chủ đạo.
@@ -92,7 +94,7 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 
 ## Phiên bản phần mềm (tránh chạy bản cũ)
 
-- Số phiên bản (dạng `2026.12.09.7`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
+- Số phiên bản (dạng `2026.12.09.8`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
 - Chấm màu cạnh số phiên bản: **xanh "mới nhất"** là đang chạy đúng bản mới; **đỏ "bản cũ"** hoặc **"có bản mới"** là cần xử lý. Bấm vào để xem chi tiết (phiên bản trên máy chủ, bản mới nhất từng chạy, link đang mở là link chính thức hay không).
 - Phần mềm tự kiểm tra khi đăng nhập và mỗi 5 phút, rồi hiện dải cảnh báo ở cuối màn hình:
   - **"Đã có phiên bản mới …"**: bạn vừa triển khai bản mới nhưng tab này mở từ trước → bấm **Tải lại trang**.
