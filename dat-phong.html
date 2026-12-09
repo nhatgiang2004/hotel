@@ -1384,9 +1384,9 @@ function minPrice(p) {
 const propOf = id => INFO.properties.find(p => p.id === id);
 const modeOf = (p, m) => (p.kind === 'whole' ? 'whole' : p.kind === 'room' ? 'room' : (m === 'whole' ? 'whole' : 'room'));
 const word = m => (m === 'whole' ? 'c\u0103n' : 'ph\u00f2ng');
-const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbydSm2pUz1urVqkyKSR8DFjvzVCrPdaVeCSU7vLKpRgGLhh7rh0hu-dyiuTZWnHOt3q\/exec";
+const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbwX2prp6yTKDttuBBzFtgl2_rsdSOwjEkueYPkJduUt2WDRQvHkAUa_rMRNyRgbHsjP\/exec";
 const PARAMS = STATIC_API ? Object.fromEntries(new URLSearchParams(location.search)) : null;
-const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbydSm2pUz1urVqkyKSR8DFjvzVCrPdaVeCSU7vLKpRgGLhh7rh0hu-dyiuTZWnHOt3q\/exec";
+const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbwX2prp6yTKDttuBBzFtgl2_rsdSOwjEkueYPkJduUt2WDRQvHkAUa_rMRNyRgbHsjP\/exec";
 const homeUrl = () => INFO.siteUrl || (BASE_URL + '?trang=web');
 /* S\u1ee9c ch\u1ee9a d\u1ef1 ki\u1ebfn: m\u1ed7i ph\u00f2ng/c\u0103n theo s\u1ee9c ch\u1ee9a khai b\u00e1o trong C\u00e0i \u0111\u1eb7t (m\u1eb7c \u0111\u1ecbnh 2 ng\u01b0\u1eddi/ph\u00f2ng) */
 function capOfLine(l) {
