@@ -92,12 +92,24 @@ function api(method, url, body) {
         if (r.status === 401 && u.pathname !== '/api/login') { setToken(''); showLogin(); }
         { const er = new Error(r.error || 'C\u00f3 l\u1ed7i x\u1ea3y ra'); er.status = r.status; er.extra = r.extra; reject(er); }
       };
-    const onErr = e => { if (done) return; done = true; clearTimeout(timer); reject(new Error('Kh\u00f4ng g\u1ecdi \u0111\u01b0\u1ee3c m\u00e1y ch\u1ee7: ' + (e && e.message || e))); };
+    const onErr = e => { if (done) return; done = true; clearTimeout(timer); if (IS_STATIC) return apiDiag().then(m => reject(new Error(m))); reject(new Error('Kh\u00f4ng g\u1ecdi \u0111\u01b0\u1ee3c m\u00e1y ch\u1ee7: ' + (e && e.message || e))); };
     if (IS_STATIC) {
       fetch(STATIC_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, method, path: u.pathname, query, body: body || null }), redirect: 'follow', cache: 'no-store' })
         .then(res => res.text()).then(t => { try { onOk(t); } catch (x) { onErr(new Error('Ph\u1ea3n h\u1ed3i kh\u00f4ng h\u1ee3p l\u1ec7 t\u1eeb Apps Script (ki\u1ec3m tra \u0111\u00e3 tri\u1ec3n khai b\u1ea3n c\u00f3 doPost)')); } }, onErr);
     } else google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).rpc(TOKEN, method, u.pathname, query, body || null);
   });
+}
+/* Trang GitHub kh\u00f4ng g\u1ecdi \u0111\u01b0\u1ee3c Apps Script: th\u1eed link GET (?api=ping) \u0111\u1ec3 ch\u1ec9 ra nguy\u00ean nh\u00e2n */
+async function apiDiag() {
+  if (!navigator.onLine) return 'M\u00e1y \u0111ang m\u1ea5t m\u1ea1ng. Ki\u1ec3m tra wifi/4G r\u1ed3i th\u1eed l\u1ea1i.';
+  try {
+    const r = await fetch(STATIC_API + '?api=ping&t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    if (j && j.ok && j.data && j.data.post) return 'Kh\u00f4ng g\u1eedi \u0111\u01b0\u1ee3c y\u00eau c\u1ea7u t\u1edbi Apps Script d\u00f9 link v\u1eabn m\u1edf \u0111\u01b0\u1ee3c. Th\u1eed t\u1ea3i l\u1ea1i trang; n\u1ebfu v\u1eabn l\u1ed7i, trong Apps Script v\u00e0o Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi.';
+    return 'Apps Script \u1edf link n\u00e0y ch\u01b0a c\u00f3 b\u1ea3n m\u1edbi (thi\u1ebfu h\u00e0m doPost). D\u00e1n Code.gs m\u1edbi v\u00e0o Apps Script, b\u1ea5m L\u01b0u, r\u1ed3i Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi \u2192 Tri\u1ec3n khai.';
+  } catch (x) {
+    return 'Kh\u00f4ng truy c\u1eadp \u0111\u01b0\u1ee3c Apps Script \u1edf link trong config.json. Ki\u1ec3m tra b\u1ea3n tri\u1ec3n khai: Th\u1ef1c thi v\u1edbi t\u01b0 c\u00e1ch "T\u00f4i", Ai c\u00f3 quy\u1ec1n truy c\u1eadp "B\u1ea5t k\u1ef3 ai" (kh\u00f4ng ph\u1ea3i "B\u1ea5t k\u1ef3 ai c\u00f3 t\u00e0i kho\u1ea3n Google"), v\u00e0 link /exec trong config.json \u0111\u00fang v\u1edbi b\u1ea3n tri\u1ec3n khai \u0111\u00f3.';
+  }
 }
 function saveFile(name, text, type) {
   try {

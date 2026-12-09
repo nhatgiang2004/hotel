@@ -72,10 +72,12 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 - Cảnh báo phiên bản trên trang GitHub còn báo hai trường hợp lệch: **"Máy chủ đã lên phiên bản …"** (Apps Script mới hơn giao diện GitHub) và **"Máy chủ Apps Script đang chạy bản cũ …"** (giao diện GitHub mới hơn, chưa triển khai Phiên bản mới).
 - Link `/exec` ghi trong `config.json` của kho. Nếu tạo triển khai mới (link đổi), sửa `appUrl` trong file này.
 - Link trang Apps Script cũ (`…/exec`) vẫn dùng được song song.
+- **Apps Script chỉ cần file .gs:** khi chạy giao diện trên GitHub, trong Apps Script chỉ cần `Code` và `Qr` (cùng `appsscript.json`). Có thể xóa các file HTML `App`, `Khach`, `Menu`, `Web`, `Css`: mở link `/exec` cũ sẽ tự chuyển sang trang GitHub (đặt phòng → `dat-phong.html`, gọi món → `goimon.html`, còn lại → trang quản lý). Biên lai, mã QR đơn hàng, lịch OTA vẫn chạy trên Apps Script như cũ. Địa chỉ GitHub ghi ở hằng `GITHUB_PAGES` đầu file `Code.gs`.
+- **Báo lỗi "Không gọi được máy chủ" trên trang GitHub:** phần mềm tự kiểm tra và ghi rõ nguyên nhân: Apps Script chưa có bản mới (chưa dán `Code.gs` mới hoặc chưa triển khai *Phiên bản mới*), hoặc bản triển khai chưa đặt *Thực thi với tư cách: Tôi* và *Ai có quyền truy cập: Bất kỳ ai*, hoặc link trong `config.json` không đúng.
 
 ## Phiên bản phần mềm (tránh chạy bản cũ)
 
-- Số phiên bản (dạng `2026.12.09.1`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
+- Số phiên bản (dạng `2026.12.09.2`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
 - Chấm màu cạnh số phiên bản: **xanh "mới nhất"** là đang chạy đúng bản mới; **đỏ "bản cũ"** hoặc **"có bản mới"** là cần xử lý. Bấm vào để xem chi tiết (phiên bản trên máy chủ, bản mới nhất từng chạy, link đang mở là link chính thức hay không).
 - Phần mềm tự kiểm tra khi đăng nhập và mỗi 5 phút, rồi hiện dải cảnh báo ở cuối màn hình:
   - **"Đã có phiên bản mới …"**: bạn vừa triển khai bản mới nhưng tab này mở từ trước → bấm **Tải lại trang**.

@@ -1027,7 +1027,9 @@ function route(method, pattern, roles, fn) {
   ROUTES.push({ method, re, keys, roles, fn });
 }
 /* PHIEN BAN: tang moi lan cap nhat code. Hien o goc duoi thanh menu, man hinh dang nhap, trang goi mon. */
-const APP_VERSION = '2026.12.09.1';
+const APP_VERSION = '2026.12.09.2';
+/* \u0110\u1ecba ch\u1ec9 giao di\u1ec7n tr\u00ean GitHub Pages. Khi Apps Script ch\u1ec9 c\u00f2n file .gs (kh\u00f4ng c\u00f3 App, Khach, Menu, Web, Css), m\u1edf link /exec s\u1ebd chuy\u1ec3n sang \u0111\u00e2y. */
+const GITHUB_PAGES = 'https://nhatgiang2004.github.io/hotel/';
 const APP_BUILD = '09/12/2026';
 function verCmp(a, b) {
   const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -2811,7 +2813,9 @@ route('GET', '/api/nh/report', RES, req => {
 /* File goimon.html \u0111\u1ec3 \u0111\u01b0a l\u00ean GitHub Pages: trang kh\u00e1ch g\u1ecdi m\u00f3n ch\u1ea1y ngo\u00e0i Apps Script, g\u1ecdi d\u1eef li\u1ec7u qua ?api=menu / ?api=order */
 route('GET', '/api/nh/menu-page', ADMIN, req => {
   const biz = getSetting('business');
-  let h = HtmlService.createHtmlOutputFromFile('Menu').getContent();
+  let h;
+  try { h = HtmlService.createHtmlOutputFromFile('Menu').getContent(); }
+  catch (x) { throw new HttpError(400, 'Apps Script kh\u00f4ng c\u00f2n file Menu. Trang g\u1ecdi m\u00f3n \u0111\u00e3 c\u00f3 s\u1eb5n tr\u00ean GitHub: ' + GITHUB_PAGES + 'goimon.html'); }
   h = h.replace("const STATIC_APP = '';", 'const STATIC_APP = ' + JSON.stringify(appUrl()) + ';').replace("<?!= JSON.stringify(appVer || '') ?>", JSON.stringify(APP_VERSION)).replace('<?!= JSON.stringify(params) ?>', 'null')
     .replace('<base target="_top">', '')
     .replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>G\u1ecdi m\u00f3n \u00b7 ' + hx(biz.name || '') + '</title><meta name="theme-color" content="#0b6e75"><link rel="icon" type="image/png" href="./icon/homestay-192.png"><link rel="apple-touch-icon" href="./icon/homestay-180.png">');
@@ -2979,6 +2983,7 @@ function apiOut(p) {
       let items = []; try { items = JSON.parse(p.items || '[]'); } catch (e) {}
       out = rpc('', 'POST', '/api/public/order', {}, { pid: p.pid || p.cs, ban: p.ban, phong: p.phong, t: p.t, items, name: p.name || '', note: p.note || '', reqId: p.reqId || '' });
     }
+    else if (p.api === 'ping') out = JSON.stringify({ ok: true, data: { version: APP_VERSION, post: true } });
     else out = JSON.stringify({ ok: false, error: 'API kh\u00f4ng h\u1ee3p l\u1ec7' });
   } catch (x) { out = JSON.stringify({ ok: false, error: String(x.message || x) }); }
   return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
@@ -3030,7 +3035,18 @@ function doGet(e) {
   const siteOn = w.enabled !== false;
   let page = p.trang === 'dat-phong' ? 'Khach' : p.trang === 'web' ? 'Web' : p.trang === 'goi-mon' ? 'Menu' : 'App';
   if (page === 'Web' && !siteOn) page = 'App';
-  const t = HtmlService.createTemplateFromFile(page);
+  let t;
+  try { t = HtmlService.createTemplateFromFile(page); }
+  catch (x) {
+    /* Kh\u00f4ng c\u00f3 file HTML trong Apps Script: giao di\u1ec7n ch\u1ea1y tr\u00ean GitHub Pages */
+    const qs = Object.keys(p).filter(k => k !== 'trang').map(k => encodeURIComponent(k) + '=' + encodeURIComponent(p[k])).join('&');
+    const file = page === 'Khach' ? 'dat-phong.html' : page === 'Menu' ? 'goimon.html' : '';
+    const dest = page === 'Web' && w.siteUrl ? w.siteUrl : GITHUB_PAGES + file + (qs ? '?' + qs : '');
+    return HtmlService.createHtmlOutput('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui,sans-serif;display:flex;min-height:90vh;align-items:center;justify-content:center;background:#f3f6fc">'
+      + '<div style="text-align:center;padding:24px"><p style="color:#36415a">Ph\u1ea7n m\u1ec1m \u0111\u00e3 chuy\u1ec3n sang \u0111\u1ecba ch\u1ec9 m\u1edbi.</p><a href="' + hx(dest) + '" target="_top" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#0b4fb3;color:#fff;font-weight:700;text-decoration:none">M\u1edf trang</a></div>'
+      + '<script>try{window.top.location.replace(' + JSON.stringify(dest) + ')}catch(e){}</script></body></html>')
+      .setTitle(bizName).addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
   t.baseUrl = appUrl();
   t.appVer = APP_VERSION;
   /* Tham s\u1ed1 t\u1eeb website sang trang \u0111\u1eb7t ph\u00f2ng: c\u01a1 s\u1edf, ng\u00e0y, s\u1ed1 kh\u00e1ch */
@@ -3108,7 +3124,7 @@ function kiemTra() {
       if (n === 'Css') { c.indexOf('</style>') > 0 ? ok('File Css \u0111\u1ea7y \u0111\u1ee7') : bad('File Css d\u00e1n thi\u1ebfu: ph\u1ea3i k\u1ebft th\u00fac b\u1eb1ng </style>'); return; }
       const full = c.indexOf('window.__scriptEnd = true;') > 0 && /<\/html>\s*$/.test(c);
       full ? ok('File ' + n + ' \u0111\u1ea7y \u0111\u1ee7 (' + c.length + ' k\u00fd t\u1ef1)') : bad('File ' + n + ' d\u00e1n thi\u1ebfu (' + c.length + ' k\u00fd t\u1ef1). X\u00f3a h\u1ebft, d\u00e1n l\u1ea1i to\u00e0n b\u1ed9; d\u00f2ng cu\u1ed1i ph\u1ea3i l\u00e0 </html>');
-    } catch (e) { bad('Kh\u00f4ng c\u00f3 file HTML t\u00ean "' + n + '". B\u1ea5m + \u2192 HTML, \u0111\u1eb7t \u0111\u00fang t\u00ean ' + n + ' (kh\u00f4ng g\u00f5 .html)'); }
+    } catch (e) { ok('Kh\u00f4ng c\u00f3 file HTML "' + n + '" trong Apps Script: giao di\u1ec7n ch\u1ea1y tr\u00ean GitHub (' + GITHUB_PAGES + '). N\u1ebfu mu\u1ed1n d\u00f9ng link /exec c\u0169, b\u1ea5m + \u2192 HTML, \u0111\u1eb7t t\u00ean ' + n); }
   });
   try { qrToSVG('TEST'); ok('File Qr ho\u1ea1t \u0111\u1ed9ng'); } catch (e) { bad('File Qr l\u1ed7i ho\u1eb7c ch\u01b0a c\u00f3: ' + e.message); }
   try {

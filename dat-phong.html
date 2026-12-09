@@ -1208,7 +1208,7 @@ function api(method, url, body) {
   const u = { pathname: path };
   return new Promise((resolve, reject) => {
     const ok = s => { let r; try { r = JSON.parse(s); } catch (e) { return reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i')); } r.ok ? resolve(r.data) : reject(new Error(r.error || 'C\u00f3 l\u1ed7i x\u1ea3y ra, vui l\u00f2ng th\u1eed l\u1ea1i')); };
-    if (STATIC_API) fetch(STATIC_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: '', method, path: u.pathname, query, body: body || null }), redirect: 'follow', cache: 'no-store' }).then(x => x.text()).then(ok, () => reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i')));
+    if (STATIC_API) fetch(STATIC_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: '', method, path: u.pathname, query, body: body || null }), redirect: 'follow', cache: 'no-store' }).then(x => x.text()).then(ok, () => reject(new Error('Kh\u00f4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c m\u00e1y ch\u1ee7 \u0111\u1eb7t ph\u00f2ng, vui l\u00f2ng th\u1eed l\u1ea1i sau \u00edt ph\u00fat')));
     else google.script.run.withSuccessHandler(ok).withFailureHandler(() => reject(new Error('M\u1ea5t k\u1ebft n\u1ed1i, vui l\u00f2ng th\u1eed l\u1ea1i'))).rpc('', method, u.pathname, query, body || null);
   });
 }
