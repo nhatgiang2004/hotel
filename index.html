@@ -1356,7 +1356,9 @@ const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbyBevsl-vUr7FUO
 const IS_STATIC = !!STATIC_API;
 const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbyBevsl-vUr7FUON_YUFBF_s0RUbKb-IdGTLq2gHm3EH3p5DyaZxSNyyyjGeWuX6_xj\/exec";
 const START_VIEW = IS_STATIC ? (new URLSearchParams(location.search).get('v') || '') : '';
-const APP_VER = "2026.12.09.9";
+const APP_VER = "2026.12.09.10";
+/* Phi\u00ean b\u1ea3n Code.gs t\u1ed1i thi\u1ec3u m\u00e0 giao di\u1ec7n n\u00e0y c\u1ea7n. Ch\u1ec9 t\u0103ng khi giao di\u1ec7n d\u00f9ng ch\u1ee9c n\u0103ng m\u1edbi c\u1ee7a m\u00e1y ch\u1ee7. */
+const SERVER_MIN = '2026.12.09.9';
 'use strict';
 /* H\u01b0\u1eddng \u0110\u1ed7 PMS \u2013 giao di\u1ec7n nh\u00e2n vi\u00ean */
 
@@ -4474,7 +4476,7 @@ function verState() {
   if (IS_STATIC) {
     if (VER.web && APP_VER && VER.web !== APP_VER) return 'reload';
     const s = VER.info; if (!s) return '';
-    if (s.version && APP_VER && verCmp(s.version, APP_VER) < 0) return 'srvold';
+    if (s.version && verCmp(s.version, SERVER_MIN) < 0) return 'srvold';
     if (s.version && APP_VER && verCmp(s.version, APP_VER) > 0) return 'ghold';
     return 'ok';
   }
@@ -4500,7 +4502,7 @@ function verBanner() {
   el.innerHTML = `<i class="vi">!</i><div class="vt">${st === 'reload'
     ? `<b>\u0110\u00e3 c\u00f3 phi\u00ean b\u1ea3n m\u1edbi ${esc(newV)}</b><span>Trang n\u00e0y v\u1eabn \u0111ang ch\u1ea1y b\u1ea3n ${esc(APP_VER)}. B\u1ea5m T\u1ea3i l\u1ea1i \u0111\u1ec3 d\u00f9ng b\u1ea3n m\u1edbi, tr\u00e1nh thao t\u00e1c tr\u00ean giao di\u1ec7n c\u0169.</span>`
     : st === 'ghold' ? `<b>M\u00e1y ch\u1ee7 \u0111\u00e3 l\u00ean phi\u00ean b\u1ea3n ${esc(r.version)}</b><span>Giao di\u1ec7n tr\u00ean GitHub v\u1eabn l\u00e0 b\u1ea3n ${esc(APP_VER)}. N\u1ebfu v\u1eeba \u0111\u01b0a file m\u1edbi l\u00ean kho hotel, ch\u1edd 1\u20132 ph\u00fat r\u1ed3i b\u1ea5m T\u1ea3i l\u1ea1i.</span>`
-    : st === 'srvold' ? `<b>M\u00e1y ch\u1ee7 Apps Script \u0111ang ch\u1ea1y b\u1ea3n c\u0169 ${esc(r.version)}</b><span>Giao di\u1ec7n \u0111\u00e3 l\u00e0 b\u1ea3n ${esc(APP_VER)}. V\u00e0o Apps Script \u2192 Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi \u0111\u1ec3 m\u00e1y ch\u1ee7 l\u00ean c\u00f9ng phi\u00ean b\u1ea3n.</span>`
+    : st === 'srvold' ? `<b>M\u00e1y ch\u1ee7 Apps Script \u0111ang ch\u1ea1y b\u1ea3n c\u0169 ${esc(r.version)}</b><span>Giao di\u1ec7n c\u1ea7n m\u00e1y ch\u1ee7 t\u1eeb b\u1ea3n ${esc(SERVER_MIN)} tr\u1edf l\u00ean. V\u00e0o Apps Script \u2192 Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi \u0111\u1ec3 m\u00e1y ch\u1ee7 l\u00ean c\u00f9ng phi\u00ean b\u1ea3n.</span>`
     : `<b>B\u1ea1n \u0111ang d\u00f9ng phi\u00ean b\u1ea3n c\u0169 ${esc(r.version)}</b><span>Phi\u00ean b\u1ea3n m\u1edbi nh\u1ea5t l\u00e0 ${esc(r.latest)}${r.latestAt ? ' (ch\u1ea1y l\u1ea7n \u0111\u1ea7u ' + esc(r.latestAt.slice(0, 16)) + ')' : ''}. ${r.isMain ? 'Link ch\u00ednh th\u1ee9c ch\u01b0a \u0111\u01b0\u1ee3c c\u1eadp nh\u1eadt: v\u00e0o Apps Script \u2192 Tri\u1ec3n khai \u2192 Qu\u1ea3n l\u00fd c\u00e1c l\u1ea7n tri\u1ec3n khai \u2192 b\u00fat ch\u00ec \u2192 Phi\u00ean b\u1ea3n m\u1edbi.' : '\u0110\u00e2y l\u00e0 link tri\u1ec3n khai c\u0169, h\u00e3y m\u1edf link ch\u00ednh th\u1ee9c.'}</span>`}</div>
     ${go ? `<a class="btn sm pri" href="${esc(go)}" target="_top">${st === 'reload' || st === 'ghold' ? 'T\u1ea3i l\u1ea1i trang' : 'M\u1edf b\u1ea3n m\u1edbi nh\u1ea5t'}</a>` : ''}<button type="button" class="btn sm" data-verinfo>Chi ti\u1ebft</button><button type="button" class="x" aria-label="\u1ea8n">\u00d7</button>`;
   el.querySelector('.x').onclick = () => el.remove();
@@ -4523,7 +4525,7 @@ function verModal() {
   const row = (k, v) => `<div class="vr"><span>${k}</span><b>${v}</b></div>`;
   openModal(`<div class="mh"><h2>Th\u00f4ng tin phi\u00ean b\u1ea3n</h2><button class="x" data-close>\u00d7</button></div><div class="mb ver-modal">
     <div class="ver-big vb-${st || 'na'}"><span>Phi\u00ean b\u1ea3n \u0111ang ch\u1ea1y</span><b>${esc(APP_VER || '?')}</b><em>${st === 'ok' ? '\u0110\u00e3 l\u00e0 b\u1ea3n m\u1edbi nh\u1ea5t' : st === 'old' ? '\u0110\u00e2y l\u00e0 b\u1ea3n c\u0169' : st === 'reload' || st === 'ghold' ? '\u0110\u00e3 c\u00f3 b\u1ea3n m\u1edbi, h\u00e3y t\u1ea3i l\u1ea1i' : st === 'srvold' ? 'M\u00e1y ch\u1ee7 Apps Script ch\u01b0a l\u00ean b\u1ea3n m\u1edbi' : 'Ch\u01b0a ki\u1ec3m tra \u0111\u01b0\u1ee3c'}</em></div>
-    ${IS_STATIC ? row('Giao di\u1ec7n tr\u00ean GitHub (m\u1edbi nh\u1ea5t)', esc(VER.web || '?')) : ''}
+    ${IS_STATIC ? row('Giao di\u1ec7n tr\u00ean GitHub (m\u1edbi nh\u1ea5t)', esc(VER.web || '?')) + row('B\u1ea3n tri\u1ec3n khai Apps Script \u0111ang g\u1ecdi', '\u2026' + esc((STATIC_API.match(/[/]s[/]([^/]+)[/]exec/) || ['', ''])[1].slice(-10))) + row('M\u00e1y ch\u1ee7 c\u1ea7n t\u1ed1i thi\u1ec3u', esc(SERVER_MIN)) : ''}
     ${row('Phi\u00ean b\u1ea3n tr\u00ean m\u00e1y ch\u1ee7', esc(r.version || '?') + (r.build ? ' \u00b7 ' + esc(r.build) : ''))}
     ${row('B\u1ea3n m\u1edbi nh\u1ea5t t\u1eebng ch\u1ea1y', esc(r.latest || '?') + (r.latestAt ? ' \u00b7 ' + esc(r.latestAt.slice(0, 16)) : ''))}
     ${row('Link \u0111ang m\u1edf', IS_STATIC ? 'Trang GitHub \u00b7 ' + esc(location.host + location.pathname) : r.isDev ? 'Link th\u1eed nghi\u1ec7m (/dev)' : r.isMain ? 'Link ch\u00ednh th\u1ee9c' : 'Link kh\u00e1c link ch\u00ednh th\u1ee9c')}
