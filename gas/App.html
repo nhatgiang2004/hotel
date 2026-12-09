@@ -296,8 +296,10 @@ document.addEventListener('click', e => {
 try { S.view = START_VIEW || sessionStorage.getItem('hd_view') || ''; } catch (x) { S.view = START_VIEW || ''; }
 
 /* ============ M\u00e0u ch\u1ee7 \u0111\u1ea1o ============ */
-const THEMES = [['Xanh ng\u1ecdc (m\u1eb7c \u0111\u1ecbnh)', '#0b6e75'], ['Xanh bi\u1ec3n', '#0e7490'], ['Xanh d\u01b0\u01a1ng', '#1d4ed8'], ['Xanh ho\u00e0ng gia', '#0b4fb3'], ['Ch\u00e0m', '#4338ca'], ['T\u00edm', '#7c3aed'], ['H\u1ed3ng sen', '#be185d'], ['\u0110\u1ecf \u0111\u00f4', '#b91c1c'], ['Cam \u0111\u1ea5t', '#c2410c'], ['V\u00e0ng \u0111\u1ed3ng', '#a16207'], ['Xanh l\u00e1', '#15803d'], ['Xanh r\u00eau', '#4d7c0f'], ['N\u00e2u c\u00e0 ph\u00ea', '#7c4a2d'], ['Than ch\u00ec', '#334155']];
-const THEME_DEF = '#0b6e75';
+/* 4 b\u1ed1 c\u1ee5c m\u00e0u: [t\u00ean, m\u00e0u ch\u00ednh, d\u1ea3i m\u00e0u m\u1eabu, m\u00e0u \u0111\u1eadm (menu tr\u00e1i), khuy\u1ebfn ngh\u1ecb] */
+const THEMES = [['V\u00e0ng cam LPB', '#d58300', [['#e8a000', 1], ['#9a5300', 1], ['#ffd45c', 1]], '#5c3300', 1], ['Xanh m\u1ef1c', '#122c4d', [['#122c4d', 2], ['#ffcc29', 1]], '#0b1d33', 0], ['Xanh l\u00e1', '#0e6b4f', [['#0f4a3a', 1], ['#0e6b4f', 1], ['#f5c84c', 1]], '#0a3328', 0], ['\u0110\u1ecf m\u1eadn', '#8f1d2c', [['#6e1423', 1], ['#8f1d2c', 1], ['#ffc53d', 1]], '#4a0d17', 0]];
+const THEME_DEF = '#d58300';
+const themeOf = h => THEMES.find(t => t[1] === String(h || '').toLowerCase());
 function thRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = parseInt(m ? m[1] : THEME_DEF.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 const thHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
 const thMix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
@@ -312,15 +314,16 @@ const thLum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 
 function applyTheme(hex) {
   const base = thRgb(hex), W = [255, 255, 255], K = [0, 0, 0];
   let dark = false; try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
-  const acc = dark ? thMix(base, W, thLum(base) < 0.12 ? 0.42 : 0.25) : (thLum(base) > 0.35 ? thMix(base, K, 0.28) : base);
+  const acc = dark ? thMix(base, W, thLum(base) < 0.12 ? 0.42 : 0.25) : (thLum(base) > 0.42 ? thMix(base, K, 0.2) : base);
   const st = document.documentElement.style, set = (k, v) => st.setProperty(k, v);
   set('--accent', thHex(acc));
-  set('--accent-ink', thLum(acc) > 0.45 ? '#0b1b1d' : '#ffffff');
+  set('--accent-ink', thLum(acc) > 0.5 ? '#0b1b1d' : '#ffffff');
   set('--accent-soft', thHex(dark ? thMix(base, [19, 34, 36], 0.74) : thMix(base, W, 0.86)));
   set('--accent-2', thHex(thMix(acc, K, dark ? 0.15 : 0.3)));
   set('--acc-rgb', acc.map(Math.round).join(','));
-  set('--side-d', thHex(thMix(base, K, 0.7)));
-  set('--side-d2', thHex(thMix(base, K, 0.82)));
+  const pre = themeOf(hex), sd = pre ? thRgb(pre[3]) : thMix(base, K, 0.7);
+  set('--side-d', thHex(sd));
+  set('--side-d2', thHex(thMix(sd, K, 0.35)));
   set('--hero-a', thHex(thMix(base, K, 0.12)));
   set('--hero-b', thHex(thMix(thHue(base, -14), W, 0.12)));
   set('--hero-c', thHex(thHue(thMix(base, K, 0.05), 38)));
@@ -2807,10 +2810,9 @@ function bindReport() {
 function themeForm() {
   const th = S.settings.theme || {}, cur = String(th.accent || THEME_DEF).toLowerCase(), n = Math.max(3, Math.min(5, +th.dock || 4));
   const items = dockKeys(), opts = VIEWS.map(([k, l]) => [k, l]);
-  return `<form class="panel" id="sth"><h2>B\u1ed9 m\u00e0u giao di\u1ec7n</h2><div class="sub">Ch\u1ecdn m\u1ed9t b\u1ed9 m\u00e0u c\u00f3 s\u1eb5n ho\u1eb7c m\u00e0u t\u00f9y \u00fd. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
+  return `<form class="panel" id="sth"><h2>B\u1ed1 c\u1ee5c m\u00e0u</h2><div class="sub">Ch\u1ecdn 1 trong 4 b\u1ed1 c\u1ee5c m\u00e0u. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
     <div class="th-side-row"><span>Thanh menu b\u00ean tr\u00e1i (m\u00e1y t\u00ednh)</span><span class="seg" id="th-side"><button type="button" data-side="light" class="${th.side === 'dark' ? '' : 'on'}">S\u00e1ng</button><button type="button" data-side="dark" class="${th.side === 'dark' ? 'on' : ''}">\u0110\u1eadm theo b\u1ed9 m\u00e0u</button></span></div>
-    <div class="th-cards" id="th-cards">${THEMES.map(([nm, h]) => themeCard(nm, h, cur === h, th.side)).join('')}
-      <label class="th-card th-cus ${THEMES.some(t => t[1] === cur) ? '' : 'on'}" style="${themeCols(cur)}" title="Ch\u1ecdn m\u00e0u t\u00f9y \u00fd"><span class="thc-prev ${th.side === 'dark' ? 'dk' : ''}"><i class="thc-side"><b></b><b></b><b></b></i><span class="thc-main"><b class="thc-bar"></b><span class="thc-chips"><i></i><i class="am"></i><i class="so"></i></span></span><span class="thc-pick">B\u1ea5m \u0111\u1ec3 ch\u1ecdn m\u00e0u</span></span><span class="thc-foot"><span>M\u00e0u t\u00f9y ch\u1ecdn <code id="th-hex">${cur}</code></span>${THEMES.some(t => t[1] === cur) ? '' : '<em>\u0110ang d\u00f9ng</em>'}</span><input type="color" id="th-c" value="${cur}"></label></div>
+    <div class="th-opts" id="th-cards" role="radiogroup" aria-label="B\u1ed1 c\u1ee5c m\u00e0u">${THEMES.map(([nm, h, segs, , rec]) => `<button type="button" role="radio" aria-checked="${cur === h}" class="th-opt ${cur === h ? 'on' : ''}" data-th="${h}" style="--a:${h}"><i class="th-rd"></i><span class="th-strip">${segs.map(([cl, w]) => `<i style="background:${cl};flex:${w}"></i>`).join('')}</span><span class="th-nm">${nm}${rec ? '<em class="th-rec"><i></i>Khuy\u1ebfn ngh\u1ecb</em>' : ''}</span></button>`).join('')}</div>
     <h2 style="margin-top:20px">Thanh menu d\u01b0\u1edbi tr\u00ean \u0111i\u1ec7n tho\u1ea1i</h2><div class="sub">S\u1ed1 m\u1ee5c hi\u1ec7n \u1edf thanh d\u01b0\u1edbi m\u00e0n h\u00ecnh \u0111i\u1ec7n tho\u1ea1i; c\u00e1c m\u1ee5c c\u00f2n l\u1ea1i n\u1eb1m trong n\u00fat <b>Th\u00eam</b>. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 th\u1ea5y nh\u1eefng m\u1ee5c vai tr\u00f2 c\u1ee7a m\u00ecnh \u0111\u01b0\u1ee3c d\u00f9ng; \u00f4 \u0111\u1ec3 tr\u1ed1ng th\u00ec ph\u1ea7n m\u1ec1m t\u1ef1 ch\u1ecdn.</div>
     <div class="fg"><label>S\u1ed1 m\u1ee5c tr\u00ean thanh d\u01b0\u1edbi<select id="th-dn">${[3, 4, 5].map(x => `<option value="${x}" ${x === n ? 'selected' : ''}>${x} m\u1ee5c + n\u00fat Th\u00eam</option>`).join('')}</select></label></div>
     <div class="th-slots" id="th-slots">${[0, 1, 2, 3, 4].map(i => `<label class="${i < n ? '' : 'off'}">V\u1ecb tr\u00ed ${i + 1}<select data-slot="${i}"><option value="">T\u1ef1 \u0111\u1ed9ng</option>${opts.map(([k, l]) => `<option value="${k}" ${(th.dockItems || [])[i] === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
@@ -2821,14 +2823,11 @@ function bindThemeForm() {
   const f = $('#sth'); if (!f) return;
   let pick = String(((S.settings.theme || {}).accent) || THEME_DEF).toLowerCase(), side = ((S.settings.theme || {}).side) === 'dark' ? 'dark' : 'light';
   const mark = h => {
-    pick = h; const preset = THEMES.some(t => t[1] === h);
-    f.querySelectorAll('[data-th]').forEach(b => { const on = b.dataset.th === h; b.classList.toggle('on', on); const ft = b.querySelector('.thc-foot'); const em = ft.querySelector('em'); if (on && !em) ft.insertAdjacentHTML('beforeend', '<em>\u0110ang d\u00f9ng</em>'); if (!on && em) em.remove(); });
-    const cu = f.querySelector('.th-cus'); cu.classList.toggle('on', !preset); cu.setAttribute('style', themeCols(h)); const cem = cu.querySelector('.thc-foot em'); if (!preset && !cem) cu.querySelector('.thc-foot').insertAdjacentHTML('beforeend', '<em>\u0110ang d\u00f9ng</em>'); if (preset && cem) cem.remove();
-    $('#th-c').value = h; $('#th-hex').textContent = h; applyTheme(h);
+    pick = h; f.querySelectorAll('[data-th]').forEach(b => { const on = b.dataset.th === h; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); applyTheme(h);
   };
+
   f.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { side = b.dataset.side; f.querySelectorAll('[data-side]').forEach(x => x.classList.toggle('on', x === b)); f.querySelectorAll('.thc-prev').forEach(p => p.classList.toggle('dk', side === 'dark')); const ap = document.querySelector('.app'); if (ap) { ap.classList.toggle('side-dark', side === 'dark'); ap.classList.toggle('side-light', side !== 'dark'); } });
   f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => mark(b.dataset.th));
-  $('#th-c').oninput = e => mark(e.target.value.toLowerCase());
   const slots = () => [...f.querySelectorAll('[data-slot]')].map(s => s.value);
   const prev = () => { const n = +$('#th-dn').value; f.querySelectorAll('#th-slots label').forEach((l, i) => l.classList.toggle('off', i >= n)); const save = S.settings.theme; S.settings.theme = Object.assign({}, save, { dock: n, dockItems: slots().slice(0, n) }); const ks = dockKeys(); S.settings.theme = save; $('#th-ph').innerHTML = ks.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('') + `<span>${MORE_ICON}<em>Th\u00eam</em></span>`; };
   $('#th-dn').onchange = prev; f.querySelectorAll('[data-slot]').forEach(s => s.onchange = prev);

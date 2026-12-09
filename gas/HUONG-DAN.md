@@ -84,15 +84,15 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 - Trên máy tính vẫn dùng thanh menu bên trái như cũ.
 
 **Cài đặt → tab Giao diện** (tài khoản quản lý):
-- **Bộ màu giao diện:** mỗi bộ màu là một thẻ xem trước (thanh menu bên trái, thanh tiêu đề, các nút màu chính, màu nhấn cam, màu nền nhạt) giống bố cục thật của phần mềm. Có 14 bộ màu sẵn (Xanh ngọc mặc định, Xanh biển, Xanh dương, Xanh hoàng gia, Chàm, Tím, Hồng sen, Đỏ đô, Cam đất, Vàng đồng, Xanh lá, Xanh rêu, Nâu cà phê, Than chì) và thẻ **Màu tùy chọn** để chọn màu bất kỳ. Thẻ đang dùng có viền màu và nhãn **Đang dùng**. Bấm thẻ để xem trước ngay, bấm **Lưu giao diện** để áp dụng cho mọi người dùng.
+- **Bố cục màu:** chọn 1 trong 4 bố cục: **Vàng cam LPB** (khuyến nghị, mặc định), **Xanh mực**, **Xanh lá**, **Đỏ mận**. Mỗi lựa chọn có nút tròn, dải màu mẫu và tên; ô đang chọn có viền đậm cùng màu. Bấm để xem trước ngay, bấm **Lưu giao diện** để áp dụng cho mọi người dùng.
 - **Thanh menu bên trái (máy tính):** chọn **Sáng** (nền trắng như cũ) hoặc **Đậm theo bộ màu** (nền đậm cùng tông màu chủ đạo, chữ trắng). Các thẻ xem trước đổi theo lựa chọn này.
 - Màu được dùng cho toàn bộ phần mềm: nút, menu, thẻ chào, biểu đồ, logo, thanh menu điện thoại và màn hình đăng nhập. Chế độ tối của máy tự đổi sang sắc độ sáng hơn cho dễ nhìn.
 - **Thanh menu dưới trên điện thoại:** chọn 3, 4 hoặc 5 mục (cộng nút Thêm) và mục cho từng vị trí; để "Tự động" thì phần mềm tự chọn theo vai trò. Mỗi người chỉ thấy các mục vai trò của mình được dùng. Có hình xem trước thanh menu.
-- **Về mặc định** đưa màu về Xanh ngọc và thanh menu về 4 mục tự động.
+- **Về mặc định** đưa màu về Vàng cam LPB và thanh menu về 4 mục tự động.
 
 ## Phiên bản phần mềm (tránh chạy bản cũ)
 
-- Số phiên bản (dạng `2026.12.09.6`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
+- Số phiên bản (dạng `2026.12.09.7`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
 - Chấm màu cạnh số phiên bản: **xanh "mới nhất"** là đang chạy đúng bản mới; **đỏ "bản cũ"** hoặc **"có bản mới"** là cần xử lý. Bấm vào để xem chi tiết (phiên bản trên máy chủ, bản mới nhất từng chạy, link đang mở là link chính thức hay không).
 - Phần mềm tự kiểm tra khi đăng nhập và mỗi 5 phút, rồi hiện dải cảnh báo ở cuối màn hình:
   - **"Đã có phiên bản mới …"**: bạn vừa triển khai bản mới nhưng tab này mở từ trước → bấm **Tải lại trang**.
