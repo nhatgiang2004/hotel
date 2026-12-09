@@ -147,7 +147,7 @@ function showLogin(msg) {
         <button type="button" class="lg-tip-x" data-tipoff>\u0110\u00e3 hi\u1ec3u, \u1ea9n h\u01b0\u1edbng d\u1eabn</button>
       </div></details>`;
   $('#root').innerHTML = `<div class="lg-wrap"><form class="lg-card" id="lf" autocomplete="on">
-    <div class="lg-badge">${ico('<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20a6.6 6.6 0 0 1 10.3-5.4"/><circle cx="18" cy="17.5" r="2"/><path d="M18 13.8v1.2M18 20v1.2M14.8 15.6l1 .6M20.2 18.8l1 .6M14.8 19.4l1-.6M20.2 16.2l1-.6"/>')}</div>
+    <div class="lg-brand"></div><div class="lg-badge">${ico('<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20a6.6 6.6 0 0 1 10.3-5.4"/><circle cx="18" cy="17.5" r="2"/><path d="M18 13.8v1.2M18 20v1.2M14.8 15.6l1 .6M20.2 18.8l1 .6M14.8 19.4l1-.6M20.2 16.2l1-.6"/>')}</div>
     <h1 class="lg-title">\u0110\u0103ng nh\u1eadp h\u1ec7 th\u1ed1ng</h1>
     <p class="lg-sub">\u0110\u0103ng nh\u1eadp b\u1eb1ng t\u00e0i kho\u1ea3n do qu\u1ea3n l\u00fd c\u1ea5p</p>
     <label class="lg-l" for="lu">T\u00e0i kho\u1ea3n</label>
@@ -161,6 +161,7 @@ function showLogin(msg) {
     ${tip}
     <div class="login-ver">Phi\u00ean b\u1ea3n ${esc(APP_VER || '?')}</div></form></div>`;
   themeUse(themeSaved() || THEME_DEF);
+  brandLogin();
   verBanner();
   const tx = document.querySelector('[data-tipoff]'); if (tx) tx.onclick = () => { try { localStorage.setItem('hd_tip_icon', '0'); } catch (x) {} tx.closest('details').open = false; };
   const eye = $('#lpeye'), lp = $('#lp');
@@ -192,7 +193,7 @@ const isStaff = () => S.user && ['admin', 'staff'].includes(S.user.role);
 
 async function loadAll() {
   const [b, bk] = await Promise.all([api('GET', '/api/bootstrap'), api('GET', `/api/bookings?from=${addD(today(), -45)}&to=${addD(today(), 400)}`)]);
-  Object.assign(S, b); VER.info = b.ver || null;
+  Object.assign(S, b); VER.info = b.ver || null; if (VER.info && VER.info.brand) brandSet(VER.info.brand);
   try { const ref = String(document.referrer || '').split(/[?#]/)[0].replace(/[/]u[/]\d+[/]/, '/'); S.refUrl = /^https:[/][/]script[.]google[.]com[/](a[/][\w.-]+[/])?macros[/]s[/][\w-]{20,}[/]exec$/.test(ref) ? ref : ''; } catch (e) { S.refUrl = ''; }
   if (S.user.role === 'admin' && S.refUrl && !(b.settings.business || {}).appUrl && verState() !== 'old') api('PUT', '/api/settings', { business: { appUrl: S.refUrl } }).then(r => { S.settings = r.settings; S.publicUrl = S.refUrl; }).catch(() => {});
   S.allProperties = b.properties;
@@ -255,6 +256,22 @@ const NAV_ICON = {
 };
 const navIcon = k => `<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NAV_ICON[k] || ''}</svg>`;
 let LOGO_N = 0;
+/* Logo + h\u00ecnh n\u1ec1n \u0111\u0103ng nh\u1eadp (C\u00e0i \u0111\u1eb7t \u2192 Giao di\u1ec7n), l\u01b0u t\u1ea1m tr\u00ean m\u00e1y \u0111\u1ec3 hi\u1ec7n ngay */
+let BRAND = (() => { try { return JSON.parse(localStorage.getItem('hd_brand') || '{}') || {}; } catch (e) { return {}; } })();
+const imgSz = (u, w) => (u && u.indexOf('googleusercontent.com/d/') > 0 && !/=[wsh]\d+/.test(u) ? u + '=w' + w : u);
+function brandSet(b) {
+  if (!b) return; const n = { name: b.name || '', logo: b.logo || '', bg: b.bg || '' };
+  if (JSON.stringify(n) === JSON.stringify(BRAND)) return; BRAND = n;
+  try { localStorage.setItem('hd_brand', JSON.stringify(n)); } catch (e) {}
+  brandLogin();
+}
+function logoHtml(size) { return BRAND.logo ? `<img class="logo logo-img" src="${esc(imgSz(BRAND.logo, 256))}" width="${size}" height="${size}" alt="" onerror="this.replaceWith(document.createRange().createContextualFragment(logoSvg(${size})))">` : logoSvg(size); }
+function brandLogin() {
+  const w = document.querySelector('.lg-wrap'); if (!w) return;
+  w.classList.toggle('has-bg', !!BRAND.bg); if (BRAND.bg) w.style.setProperty('--lg-bg', `url("${imgSz(BRAND.bg, 2400).replace(/"/g, '%22')}")`); else w.style.removeProperty('--lg-bg');
+  const bd = w.querySelector('.lg-brand'); if (bd) bd.innerHTML = BRAND.logo ? `<img src="${esc(imgSz(BRAND.logo, 400))}" alt="${esc(BRAND.name || '')}">` : '';
+  w.querySelector('.lg-card').classList.toggle('has-logo', !!BRAND.logo);
+}
 function logoSvg(size) {
   const id = 'lg' + (++LOGO_N);
   return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hero-b,#16a89e)"/><stop offset=".55" style="stop-color:var(--accent,#0b6e75)"/><stop offset="1" style="stop-color:var(--hero-c,#2a5db0)"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -388,7 +405,7 @@ function render() {
   window.__booted = true;
   const v = route();
   const pend = S.bookings.filter(b => b.status === 'pending').length;
-  $('#root').innerHTML = `<div class="app side-${((S.settings || {}).theme || {}).side === 'dark' ? 'dark' : 'light'}"><aside class="side"><div class="brand">${logoSvg(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
+  $('#root').innerHTML = `<div class="app side-${((S.settings || {}).theme || {}).side === 'dark' ? 'dark' : 'light'}"><aside class="side"><div class="brand">${logoHtml(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
   <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${navBadge(k)}</a>`).join('')}</nav>
   <div class="foot">
    <a class="fl" href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
@@ -396,7 +413,7 @@ function render() {
    ${S.sheetUrl ? `<a class="fl" href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet')}<span>M\u1edf Google Sheets</span>${footIcon('ext', 'x')}</a>` : ''}
    ${verFootHtml()}
   </div></aside>
-  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar"><span class="tb-brand">${logoSvg(30)}<b>${esc(navLabel(v) || '')}</b></span>${nbHtml()}<span class="tb-me" data-more><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main>${dockHtml(v)}</div>`;
+  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar"><span class="tb-brand">${logoHtml(30)}<b>${esc(navLabel(v) || '')}</b></span>${nbHtml()}<span class="tb-me" data-more><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main>${dockHtml(v)}</div>`;
   bindCommon();
   (BIND[v] || (() => {}))();
 }
@@ -1587,8 +1604,8 @@ function shrinkImage(file, maxW) {
     fr.readAsDataURL(file);
   });
 }
-async function uploadImage(file) {
-  const data = await shrinkImage(file, 1800);
+async function uploadImage(file, maxW) {
+  const data = await shrinkImage(file, maxW || 1800);
   return (await api('POST', '/api/web/upload', { name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data })).url;
 }
 function bindWebsite() {
@@ -2807,6 +2824,35 @@ function bindReport() {
 }
 
 /* ============ C\u00e0i \u0111\u1eb7t ============ */
+function brandForm() {
+  const th = S.settings.theme || {};
+  return `<form class="panel" id="sbr"><h2>Logo &amp; h\u00ecnh n\u1ec1n \u0111\u0103ng nh\u1eadp</h2><div class="sub">D\u00e1n link \u1ea3nh (k\u1ec3 c\u1ea3 link chia s\u1ebb Google Drive, \u0111\u1ec3 ch\u1ebf \u0111\u1ed9 "B\u1ea5t k\u1ef3 ai c\u00f3 \u0111\u01b0\u1eddng li\u00ean k\u1ebft") ho\u1eb7c b\u1ea5m T\u1ea3i \u1ea3nh l\u00ean. Logo hi\u1ec7n \u1edf thanh menu, thanh tr\u00ean \u0111i\u1ec7n tho\u1ea1i v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp; h\u00ecnh n\u1ec1n ph\u1ee7 k\u00edn m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, khung \u0111\u0103ng nh\u1eadp n\u1eb1m b\u00ean tr\u00ean.</div>
+    <div class="br-grid">
+      <div class="br-item"><div class="br-prev logo" id="br-lp">${th.logo || S.logoUrl ? `<img src="${esc(imgSz(th.logo || S.logoUrl, 300))}" alt="">` : '<span>Ch\u01b0a c\u00f3 logo</span>'}</div>
+        <label>Logo \u1ee9ng d\u1ee5ng<input id="br-logo" value="${esc(th.logo || '')}" placeholder="\u0110\u1ec3 tr\u1ed1ng: d\u00f9ng logo c\u00f4ng ty (m\u1ee5c Bi\u00ean lai)"></label>
+        <div class="row"><label class="btn sm" style="cursor:pointer">T\u1ea3i logo l\u00ean<input type="file" accept="${IMG_ACCEPT}" id="br-logo-up" hidden></label><button type="button" class="btn sm" data-brx="logo">B\u1ecf</button></div>
+        <div class="sub">N\u00ean d\u00f9ng logo vu\u00f4ng ho\u1eb7c ngang, n\u1ec1n tr\u1eafng/trong su\u1ed1t.</div></div>
+      <div class="br-item"><div class="br-prev bg" id="br-bp">${th.loginBg ? `<img src="${esc(imgSz(th.loginBg, 800))}" alt="">` : '<span>Ch\u01b0a c\u00f3 h\u00ecnh n\u1ec1n</span>'}<i class="br-card"></i></div>
+        <label>H\u00ecnh n\u1ec1n m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp<input id="br-bg" value="${esc(th.loginBg || '')}" placeholder="D\u00e1n link \u1ea3nh ngang (khuy\u00ean d\u00f9ng 1920\u00d71080 tr\u1edf l\u00ean)"></label>
+        <div class="row"><label class="btn sm" style="cursor:pointer">T\u1ea3i h\u00ecnh n\u1ec1n l\u00ean<input type="file" accept="${IMG_ACCEPT}" id="br-bg-up" hidden></label><button type="button" class="btn sm" data-brx="bg">B\u1ecf</button></div>
+        <div class="sub">\u1ea2nh phong c\u1ea3nh kh\u00e1ch s\u1ea1n, bi\u1ec3n, s\u1ea3nh\u2026 Ph\u1ea7n m\u1ec1m t\u1ef1 ph\u1ee7 l\u1edbp t\u1ed1i nh\u1eb9 cho khung \u0111\u0103ng nh\u1eadp d\u1ec5 \u0111\u1ecdc.</div></div>
+    </div>
+    <div class="row end"><button class="btn pri">L\u01b0u logo &amp; h\u00ecnh n\u1ec1n</button></div></form>`;
+}
+function bindBrandForm() {
+  const f = $('#sbr'); if (!f) return;
+  const fix = u => String(u || '').trim().replace(/^.*drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,}).*$/, 'https:' + String.fromCharCode(47, 47) + 'lh3.googleusercontent.com/d/$1');
+  const show = () => { const l = fix($('#br-logo').value) || S.logoUrl, b = fix($('#br-bg').value); $('#br-lp').innerHTML = l ? `<img src="${esc(imgSz(l, 300))}" alt="">` : '<span>Ch\u01b0a c\u00f3 logo</span>'; $('#br-bp').innerHTML = (b ? `<img src="${esc(imgSz(b, 800))}" alt="">` : '<span>Ch\u01b0a c\u00f3 h\u00ecnh n\u1ec1n</span>') + '<i class="br-card"></i>'; };
+  $('#br-logo').onchange = show; $('#br-bg').onchange = show;
+  f.querySelectorAll('[data-brx]').forEach(x => x.onclick = () => { $(x.dataset.brx === 'logo' ? '#br-logo' : '#br-bg').value = ''; show(); });
+  const up = (inp, id, w) => { $(inp).onchange = async e => { const fl = e.target.files[0]; if (!fl) return; toast('\u0110ang t\u1ea3i \u1ea3nh l\u00ean\u2026'); try { $(id).value = await uploadImage(fl, w); show(); toast('\u0110\u00e3 t\u1ea3i \u1ea3nh, b\u1ea5m L\u01b0u logo & h\u00ecnh n\u1ec1n'); } catch (x) { fail(x); } }; };
+  up('#br-logo-up', '#br-logo', 600); up('#br-bg-up', '#br-bg', 2400);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    try { const r = await api('PUT', '/api/settings', { theme: { logo: $('#br-logo').value.trim(), loginBg: $('#br-bg').value.trim() } }); S.settings = r.settings; const th = S.settings.theme || {}; brandSet({ name: (S.settings.business || {}).name, logo: th.logo || S.logoUrl || '', bg: th.loginBg || '' }); toast('\u0110\u00e3 l\u01b0u logo v\u00e0 h\u00ecnh n\u1ec1n'); render(); }
+    catch (x) { fail(x); }
+  };
+}
 function themeForm() {
   const th = S.settings.theme || {}, cur = String(th.accent || THEME_DEF).toLowerCase(), n = Math.max(3, Math.min(5, +th.dock || 4));
   const items = dockKeys(), opts = VIEWS.map(([k, l]) => [k, l]);
@@ -2854,6 +2900,7 @@ function viewSettings() {
    <div class="tablewrap stick"><table class="svct"><thead><tr><th>Nh\u00f3m</th><th>T\u00ean d\u1ecbch v\u1ee5</th><th>\u0110\u01a1n v\u1ecb</th><th>Gi\u00e1 (\u20ab)</th><th>\u0110ang b\u00e1n</th><th></th></tr></thead><tbody id="svc-rows">${(S.services || []).map(svcRow).join('')}</tbody></table></div>
    <div class="row between"><button type="button" class="btn" data-svc-add>+ Th\u00eam d\u1ecbch v\u1ee5</button><button class="btn pri">L\u01b0u danh m\u1ee5c d\u1ecbch v\u1ee5</button></div></form>
   ${themeForm()}
+  ${brandForm()}
   <form class="panel" id="s1"><h2>Th\u00f4ng tin chung</h2>
    <div class="fg"><label>T\u00ean th\u01b0\u01a1ng hi\u1ec7u<input id="s-name" value="${esc(bz.name)}"></label><label>S\u1ed1 \u0111i\u1ec7n tho\u1ea1i / Zalo<input id="s-phone" value="${esc(bz.phone)}"></label>
    <label>\u0110\u1ecba ch\u1ec9<input id="s-addr" value="${esc(bz.address)}"></label><div class="fg"><label>Gi\u1edd nh\u1eadn ph\u00f2ng<input id="s-cin" value="${esc(bz.checkInTime)}"></label><label>Gi\u1edd tr\u1ea3 ph\u00f2ng<input id="s-cout" value="${esc(bz.checkOutTime)}"></label></div></div>
@@ -2932,7 +2979,7 @@ function svcRow(x) {
     <td><input data-f="unit" value="${esc(x.unit)}" placeholder="l\u1ea7n" style="width:90px"></td><td><input type="number" min="0" step="1000" data-f="price" value="${x.price || 0}" style="width:130px"></td>
     <td><label class="sw"><input type="checkbox" data-f="active" ${x.active ? 'checked' : ''}><i></i></label></td><td><button type="button" class="btn sm bad" data-svc-rm>X\u00f3a</button></td></tr>`;
 }
-const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']], ['giao-dien', 'Giao di\u1ec7n', ['sth']]];
+const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']], ['giao-dien', 'Giao di\u1ec7n', ['sth', 'sbr']]];
 function settingsTabs() {
   const main = document.querySelector('main'), head = main && main.querySelector('.head');
   if (!head || main.querySelector('[data-tabs="set"]')) return;
@@ -2949,7 +2996,7 @@ function settingsTabs() {
   bindTabs(main, 'set', show);
 }
 function bindSettings() {
-  bindThemeForm();
+  bindThemeForm(); bindBrandForm();
   settingsTabs();
   const s9 = $('#s9');
   if (s9) {
@@ -3148,7 +3195,7 @@ function verBanner() {
 async function verCheck() {
   if (document.hidden) return;
   if (IS_STATIC) { try { const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (res.ok) { const j = await res.json(); VER.web = String(j.version || ''); } } catch (e) {} }
-  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); if (VER.info && VER.info.accent && !S.loaded) themeUse(VER.info.accent, true); } catch (e) { if (!IS_STATIC) return; }
+  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); if (VER.info && VER.info.accent && !S.loaded) themeUse(VER.info.accent, true); if (VER.info && VER.info.brand) brandSet(VER.info.brand); } catch (e) { if (!IS_STATIC) return; }
   document.querySelectorAll('[data-ver]').forEach(x => { x.outerHTML = verFootHtml(); });
   document.querySelectorAll('[data-ver]').forEach(x => x.onclick = e => { e.preventDefault(); verModal(); });
   verBanner();

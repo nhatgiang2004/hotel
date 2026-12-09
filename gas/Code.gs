@@ -65,7 +65,7 @@ const DEFAULT_SETTINGS = {
   business: { name: 'H\u01b0\u1eddng \u0110\u1ed7', phone: '', address: 'S\u1ea7m S\u01a1n, Thanh H\u00f3a', checkInTime: '14:00', checkOutTime: '12:00' },
   pricing: { weekendPct: 20, weekendDays: [5, 6], seasons: [] },
   deposit: { pct: 30 },
-  theme: { accent: '#d58300', dock: 4, dockItems: [], side: 'light' },
+  theme: { accent: '#d58300', dock: 4, dockItems: [], side: 'light', logo: '', loginBg: '' },
   bank: { bin: '', acc: '', name: '' },
   policy: { holdHours: 24, freeCancelDays: 3, cancelFeePct: 50, noshowNights: 1, earlyPct: 30, latePct: 30, extraGuestFee: 150000, defaultCap: 2, maxDiscountPct: 10, inspectOnCheckout: true },
   ota: { booking: 15, agoda: 18, traveloka: 15, other: 0 },
@@ -1028,7 +1028,7 @@ function route(method, pattern, roles, fn) {
   ROUTES.push({ method, re, keys, roles, fn });
 }
 /* PHIEN BAN: tang moi lan cap nhat code. Hien o goc duoi thanh menu, man hinh dang nhap, trang goi mon. */
-const APP_VERSION = '2026.12.09.8';
+const APP_VERSION = '2026.12.09.9';
 /* \u0110\u1ecba ch\u1ec9 giao di\u1ec7n tr\u00ean GitHub Pages. Khi Apps Script ch\u1ec9 c\u00f2n file .gs (kh\u00f4ng c\u00f3 App, Khach, Menu, Web, Css), m\u1edf link /exec s\u1ebd chuy\u1ec3n sang \u0111\u00e2y. */
 const GITHUB_PAGES = 'https://nhatgiang2004.github.io/hotel/';
 const APP_BUILD = '09/12/2026';
@@ -1046,9 +1046,9 @@ function verInfo() {
   try { here = ScriptApp.getService().getUrl(); } catch (e) {}
   try { main = appUrl(); } catch (e) {}
   const norm = u => String(u || '').replace(/[/]u[/]\d+[/]/, '/').replace(/[/](dev|exec)$/, '');
-  let accent = '';
-  try { accent = getSetting('theme').accent || ''; } catch (e) {}
-  return { accent, version: APP_VERSION, build: APP_BUILD, latest, latestAt: at, appUrl: main, isMain: !!here && norm(here) === norm(main), isDev: /[/]dev$/.test(here) };
+  let accent = '', brand = {};
+  try { const th = getSetting('theme'); accent = th.accent || ''; brand = { name: getSetting('business').name || '', logo: appLogo(), bg: th.loginBg || '' }; } catch (e) {}
+  return { accent, brand, version: APP_VERSION, build: APP_BUILD, latest, latestAt: at, appUrl: main, isMain: !!here && norm(here) === norm(main), isDev: /[/]dev$/.test(here) };
 }
 /** Chay trong trinh soan thao de xem phien ban; dat lai moc "ban moi nhat" neu can quay ve ban cu. */
 function xemPhienBan() { Logger.log(JSON.stringify(verInfo(), null, 2)); }
@@ -1173,6 +1173,7 @@ route('PUT', '/api/settings', ADMIN, req => {
   if (b.theme) {
     const t = b.theme, cur = getSetting('theme');
     if (t.accent !== undefined) { if (!/^#[0-9a-f]{6}$/i.test(String(t.accent))) throw new HttpError(400, 'M\u00e0u ch\u1ee7 \u0111\u1ea1o kh\u00f4ng h\u1ee3p l\u1ec7'); cur.accent = String(t.accent).toLowerCase(); }
+    ['logo', 'loginBg'].forEach(k => { if (t[k] !== undefined) { const raw = String(t[k] || '').trim(); const u = raw ? nhImg(raw) : ''; if (raw && !u) throw new HttpError(400, (k === 'logo' ? 'Link logo' : 'Link h\u00ecnh n\u1ec1n') + ' kh\u00f4ng h\u1ee3p l\u1ec7 (ph\u1ea3i b\u1eaft \u0111\u1ea7u b\u1eb1ng https)'); cur[k] = u; } });
     if (t.side !== undefined) cur.side = t.side === 'dark' ? 'dark' : 'light';
     if (t.dock !== undefined) cur.dock = Math.max(3, Math.min(5, Math.round(+t.dock) || 4));
     if (Array.isArray(t.dockItems)) cur.dockItems = t.dockItems.map(String).filter(x => /^[a-z-]{2,20}$/.test(x)).slice(0, 5);
@@ -1762,6 +1763,8 @@ function companyLogo() {
   try { u = (getSetting('receipt') || {}).logo || getSetting('business').iconUrl || PropertiesService.getScriptProperties().getProperty('ICON_URL') || ''; } catch (e) {}
   return nhImg(u);
 }
+/* Logo hi\u1ec7n trong \u1ee9ng d\u1ee5ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp: C\u00e0i \u0111\u1eb7t \u2192 Giao di\u1ec7n; tr\u1ed1ng th\u00ec d\u00f9ng logo c\u00f4ng ty */
+function appLogo() { let u = ''; try { u = (getSetting('theme') || {}).logo || ''; } catch (e) {} return u || companyLogo(); }
 function rcptLogo() { const u = companyLogo(); return u ? '<img class="lg" src="' + hx(u + (u.indexOf('googleusercontent.com/d/') > 0 ? '=w300' : '')) + '" alt="">' : RCPT_LOGO; }
 const RCPT_LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b6e75"/><path d="M64 26V49a15 15 0 0 1-15 15H20z" fill="#2a5db0" opacity=".55"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>';
 const RCPT_STATUS = { pending: 'Ch\u1edd x\u00e1c nh\u1eadn', hold: 'Gi\u1eef ph\u00f2ng', confirmed: '\u0110\u00e3 x\u00e1c nh\u1eadn', checkedin: '\u0110ang l\u01b0u tr\u00fa', checkedout: '\u0110\u00e3 tr\u1ea3 ph\u00f2ng', cancelled: '\u0110\u00e3 h\u1ee7y', noshow: 'Kh\u00f4ng \u0111\u1ebfn (No-show)' };

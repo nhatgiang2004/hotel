@@ -90,11 +90,15 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 - **Thanh menu bên trái (máy tính):** chọn **Sáng** (nền trắng như cũ) hoặc **Đậm theo bộ màu** (nền đậm cùng tông màu chủ đạo, chữ trắng). Các thẻ xem trước đổi theo lựa chọn này.
 - Màu được dùng cho toàn bộ phần mềm: nút, menu, thẻ chào, biểu đồ, logo, thanh menu điện thoại và màn hình đăng nhập. Chế độ tối của máy tự đổi sang sắc độ sáng hơn cho dễ nhìn.
 - **Thanh menu dưới trên điện thoại:** chọn 3, 4 hoặc 5 mục (cộng nút Thêm) và mục cho từng vị trí; để "Tự động" thì phần mềm tự chọn theo vai trò. Mỗi người chỉ thấy các mục vai trò của mình được dùng. Có hình xem trước thanh menu.
+- **Logo & hình nền đăng nhập:** dán link ảnh (kể cả link chia sẻ Google Drive, để chế độ *Bất kỳ ai có đường liên kết*) hoặc bấm **Tải ảnh lên**, rồi **Lưu logo & hình nền**.
+  - **Logo ứng dụng** hiện ở thanh menu trái, thanh trên cùng trên điện thoại và màn hình đăng nhập (thay cho biểu tượng mặc định). Để trống thì dùng *Logo công ty* ở mục Biên lai.
+  - **Hình nền màn hình đăng nhập** phủ kín màn hình (máy tính và điện thoại), khung đăng nhập nằm bên trên, có lớp tối nhẹ cho dễ đọc. Nên dùng ảnh ngang 1920×1080 trở lên.
+  - Máy đã mở phần mềm một lần sẽ hiện logo và hình nền ngay khi vào trang đăng nhập.
 - **Về mặc định** đưa màu về Vàng cam LPB và thanh menu về 4 mục tự động.
 
 ## Phiên bản phần mềm (tránh chạy bản cũ)
 
-- Số phiên bản (dạng `2026.12.09.8`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
+- Số phiên bản (dạng `2026.12.09.9`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
 - Chấm màu cạnh số phiên bản: **xanh "mới nhất"** là đang chạy đúng bản mới; **đỏ "bản cũ"** hoặc **"có bản mới"** là cần xử lý. Bấm vào để xem chi tiết (phiên bản trên máy chủ, bản mới nhất từng chạy, link đang mở là link chính thức hay không).
 - Phần mềm tự kiểm tra khi đăng nhập và mỗi 5 phút, rồi hiện dải cảnh báo ở cuối màn hình:
   - **"Đã có phiên bản mới …"**: bạn vừa triển khai bản mới nhưng tab này mở từ trước → bấm **Tải lại trang**.
