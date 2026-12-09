@@ -65,7 +65,7 @@ const DEFAULT_SETTINGS = {
   business: { name: 'H\u01b0\u1eddng \u0110\u1ed7', phone: '', address: 'S\u1ea7m S\u01a1n, Thanh H\u00f3a', checkInTime: '14:00', checkOutTime: '12:00' },
   pricing: { weekendPct: 20, weekendDays: [5, 6], seasons: [] },
   deposit: { pct: 30 },
-  theme: { accent: '#0b6e75', dock: 4, dockItems: [] },
+  theme: { accent: '#0b6e75', dock: 4, dockItems: [], side: 'light' },
   bank: { bin: '', acc: '', name: '' },
   policy: { holdHours: 24, freeCancelDays: 3, cancelFeePct: 50, noshowNights: 1, earlyPct: 30, latePct: 30, extraGuestFee: 150000, defaultCap: 2, maxDiscountPct: 10, inspectOnCheckout: true },
   ota: { booking: 15, agoda: 18, traveloka: 15, other: 0 },
@@ -1028,7 +1028,7 @@ function route(method, pattern, roles, fn) {
   ROUTES.push({ method, re, keys, roles, fn });
 }
 /* PHIEN BAN: tang moi lan cap nhat code. Hien o goc duoi thanh menu, man hinh dang nhap, trang goi mon. */
-const APP_VERSION = '2026.12.09.5';
+const APP_VERSION = '2026.12.09.6';
 /* \u0110\u1ecba ch\u1ec9 giao di\u1ec7n tr\u00ean GitHub Pages. Khi Apps Script ch\u1ec9 c\u00f2n file .gs (kh\u00f4ng c\u00f3 App, Khach, Menu, Web, Css), m\u1edf link /exec s\u1ebd chuy\u1ec3n sang \u0111\u00e2y. */
 const GITHUB_PAGES = 'https://nhatgiang2004.github.io/hotel/';
 const APP_BUILD = '09/12/2026';
@@ -1173,6 +1173,7 @@ route('PUT', '/api/settings', ADMIN, req => {
   if (b.theme) {
     const t = b.theme, cur = getSetting('theme');
     if (t.accent !== undefined) { if (!/^#[0-9a-f]{6}$/i.test(String(t.accent))) throw new HttpError(400, 'M\u00e0u ch\u1ee7 \u0111\u1ea1o kh\u00f4ng h\u1ee3p l\u1ec7'); cur.accent = String(t.accent).toLowerCase(); }
+    if (t.side !== undefined) cur.side = t.side === 'dark' ? 'dark' : 'light';
     if (t.dock !== undefined) cur.dock = Math.max(3, Math.min(5, Math.round(+t.dock) || 4));
     if (Array.isArray(t.dockItems)) cur.dockItems = t.dockItems.map(String).filter(x => /^[a-z-]{2,20}$/.test(x)).slice(0, 5);
     setSetting('theme', cur);

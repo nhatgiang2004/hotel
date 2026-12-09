@@ -1240,6 +1240,38 @@ nav a.on{font-weight:800}
   .dock.n6 a{font-size:10px!important;letter-spacing:-.03em!important}
   .dock.n6 a .ni{width:22px;height:22px}
 }
+/* ===== Bo mau giao dien (the mau) ===== */
+.th-side-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 4px;font-weight:700;font-size:13.5px}
+.th-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;margin:12px 0 16px}
+.th-card{position:relative;font:inherit;text-align:left;padding:0;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+.th-card:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(15,23,42,.45)}
+.th-card.on{border:2.5px solid var(--a);box-shadow:0 14px 28px -14px var(--a)}
+.thc-prev{position:relative;display:flex;height:120px;background:#f3f5fa}
+.th-card .thc-side{display:flex;flex-direction:column;gap:7px;width:31%;padding:14px 8px;background:#fff;border-right:1px solid #e3e8f1}
+.thc-side b{display:block;height:6px;border-radius:3px;background:#e3e8f1}.thc-side b:first-child{background:var(--s);width:80%}
+.th-card .thc-prev.dk .thc-side{background:linear-gradient(180deg,var(--d),var(--d2));border-right:0}
+.thc-prev.dk .thc-side b{background:rgba(255,255,255,.14)}.thc-prev.dk .thc-side b:first-child{background:rgba(255,255,255,.32)}
+.thc-main{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 14px}
+.thc-bar{display:block;height:24px;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--a2))}
+.thc-chips{display:flex;gap:8px}.th-card .thc-chips i{flex:1;height:22px;border-radius:7px;background:var(--l)}.th-card .thc-chips i.am{background:#f5a524}.th-card .thc-chips i.so{background:var(--s)}
+.thc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:12px 14px;font-weight:800;font-size:15px;line-height:1.3}
+.thc-foot em{flex:none;font-style:normal;font-size:12px;font-weight:800;line-height:1.25;text-align:center;max-width:62px;padding:6px 10px;border-radius:999px;background:var(--a);color:#fff}
+.thc-foot code{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);font-family:var(--mono)}
+.th-cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.thc-pick{position:absolute;right:8px;bottom:8px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff;background:conic-gradient(from 90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444)}
+@media (max-width:760px){.th-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thc-prev{height:92px}.thc-main{padding:12px 10px;gap:9px}.thc-bar{height:18px}.thc-chips i{height:16px}.thc-foot{font-size:13px;min-height:52px;padding:10px}.thc-foot em{font-size:10.5px;padding:4px 7px}}
+/* thanh menu ben trai mau dam */
+@media (min-width:761px){
+.app.side-dark>.side{background:linear-gradient(180deg,var(--side-d),var(--side-d2));border-right-color:transparent;color:#fff}
+.app.side-dark>.side .brand b{color:#fff}.app.side-dark>.side .brand span{color:rgba(255,255,255,.62)}
+.app.side-dark>.side nav a{color:rgba(255,255,255,.8)}
+.app.side-dark>.side nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.app.side-dark>.side nav a.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 3px 0 0 #fff}
+.app.side-dark>.side .foot{border-top-color:rgba(255,255,255,.14)}
+.app.side-dark>.side .fl,.app.side-dark>.side .ver{color:rgba(255,255,255,.72)}
+.app.side-dark>.side .fl:hover,.app.side-dark>.side .ver:hover{background:rgba(255,255,255,.08);color:#fff}
+.app.side-dark>.side .ver em.okk{background:rgba(255,255,255,.16);color:#bbf7d0}
+}
 </style>
 
 </head>

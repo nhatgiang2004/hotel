@@ -1240,6 +1240,38 @@ nav a.on{font-weight:800}
   .dock.n6 a{font-size:10px!important;letter-spacing:-.03em!important}
   .dock.n6 a .ni{width:22px;height:22px}
 }
+/* ===== Bo mau giao dien (the mau) ===== */
+.th-side-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 4px;font-weight:700;font-size:13.5px}
+.th-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;margin:12px 0 16px}
+.th-card{position:relative;font:inherit;text-align:left;padding:0;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+.th-card:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(15,23,42,.45)}
+.th-card.on{border:2.5px solid var(--a);box-shadow:0 14px 28px -14px var(--a)}
+.thc-prev{position:relative;display:flex;height:120px;background:#f3f5fa}
+.th-card .thc-side{display:flex;flex-direction:column;gap:7px;width:31%;padding:14px 8px;background:#fff;border-right:1px solid #e3e8f1}
+.thc-side b{display:block;height:6px;border-radius:3px;background:#e3e8f1}.thc-side b:first-child{background:var(--s);width:80%}
+.th-card .thc-prev.dk .thc-side{background:linear-gradient(180deg,var(--d),var(--d2));border-right:0}
+.thc-prev.dk .thc-side b{background:rgba(255,255,255,.14)}.thc-prev.dk .thc-side b:first-child{background:rgba(255,255,255,.32)}
+.thc-main{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 14px}
+.thc-bar{display:block;height:24px;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--a2))}
+.thc-chips{display:flex;gap:8px}.th-card .thc-chips i{flex:1;height:22px;border-radius:7px;background:var(--l)}.th-card .thc-chips i.am{background:#f5a524}.th-card .thc-chips i.so{background:var(--s)}
+.thc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:12px 14px;font-weight:800;font-size:15px;line-height:1.3}
+.thc-foot em{flex:none;font-style:normal;font-size:12px;font-weight:800;line-height:1.25;text-align:center;max-width:62px;padding:6px 10px;border-radius:999px;background:var(--a);color:#fff}
+.thc-foot code{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);font-family:var(--mono)}
+.th-cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.thc-pick{position:absolute;right:8px;bottom:8px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff;background:conic-gradient(from 90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444)}
+@media (max-width:760px){.th-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thc-prev{height:92px}.thc-main{padding:12px 10px;gap:9px}.thc-bar{height:18px}.thc-chips i{height:16px}.thc-foot{font-size:13px;min-height:52px;padding:10px}.thc-foot em{font-size:10.5px;padding:4px 7px}}
+/* thanh menu ben trai mau dam */
+@media (min-width:761px){
+.app.side-dark>.side{background:linear-gradient(180deg,var(--side-d),var(--side-d2));border-right-color:transparent;color:#fff}
+.app.side-dark>.side .brand b{color:#fff}.app.side-dark>.side .brand span{color:rgba(255,255,255,.62)}
+.app.side-dark>.side nav a{color:rgba(255,255,255,.8)}
+.app.side-dark>.side nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.app.side-dark>.side nav a.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 3px 0 0 #fff}
+.app.side-dark>.side .foot{border-top-color:rgba(255,255,255,.14)}
+.app.side-dark>.side .fl,.app.side-dark>.side .ver{color:rgba(255,255,255,.72)}
+.app.side-dark>.side .fl:hover,.app.side-dark>.side .ver:hover{background:rgba(255,255,255,.08);color:#fff}
+.app.side-dark>.side .ver em.okk{background:rgba(255,255,255,.16);color:#bbf7d0}
+}
 </style>
 
 </head>
@@ -1278,7 +1310,7 @@ const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbypr99IIVqEUHFL
 const IS_STATIC = !!STATIC_API;
 const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbypr99IIVqEUHFL-PV2q3t9xAWQSJ-JR7qNsBqgxisMFDRJOiLCQJjHOB4j9vTV5XcF\/exec";
 const START_VIEW = IS_STATIC ? (new URLSearchParams(location.search).get('v') || '') : '';
-const APP_VER = "2026.12.09.5";
+const APP_VER = "2026.12.09.6";
 'use strict';
 /* H\u01b0\u1eddng \u0110\u1ed7 PMS \u2013 giao di\u1ec7n nh\u00e2n vi\u00ean */
 
@@ -1533,7 +1565,7 @@ document.addEventListener('click', e => {
 try { S.view = START_VIEW || sessionStorage.getItem('hd_view') || ''; } catch (x) { S.view = START_VIEW || ''; }
 
 /* ============ M\u00e0u ch\u1ee7 \u0111\u1ea1o ============ */
-const THEMES = [['Xanh ng\u1ecdc', '#0b6e75'], ['Xanh bi\u1ec3n', '#0e7490'], ['Xanh d\u01b0\u01a1ng', '#1d4ed8'], ['Xanh ho\u00e0ng gia', '#0b4fb3'], ['Ch\u00e0m', '#4338ca'], ['T\u00edm', '#7c3aed'], ['H\u1ed3ng sen', '#be185d'], ['\u0110\u1ecf \u0111\u00f4', '#b91c1c'], ['Cam \u0111\u1ea5t', '#c2410c'], ['V\u00e0ng \u0111\u1ed3ng', '#a16207'], ['Xanh l\u00e1', '#15803d'], ['Xanh r\u00eau', '#4d7c0f'], ['N\u00e2u c\u00e0 ph\u00ea', '#7c4a2d'], ['Than ch\u00ec', '#334155']];
+const THEMES = [['Xanh ng\u1ecdc (m\u1eb7c \u0111\u1ecbnh)', '#0b6e75'], ['Xanh bi\u1ec3n', '#0e7490'], ['Xanh d\u01b0\u01a1ng', '#1d4ed8'], ['Xanh ho\u00e0ng gia', '#0b4fb3'], ['Ch\u00e0m', '#4338ca'], ['T\u00edm', '#7c3aed'], ['H\u1ed3ng sen', '#be185d'], ['\u0110\u1ecf \u0111\u00f4', '#b91c1c'], ['Cam \u0111\u1ea5t', '#c2410c'], ['V\u00e0ng \u0111\u1ed3ng', '#a16207'], ['Xanh l\u00e1', '#15803d'], ['Xanh r\u00eau', '#4d7c0f'], ['N\u00e2u c\u00e0 ph\u00ea', '#7c4a2d'], ['Than ch\u00ec', '#334155']];
 const THEME_DEF = '#0b6e75';
 function thRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = parseInt(m ? m[1] : THEME_DEF.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 const thHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
@@ -1556,6 +1588,8 @@ function applyTheme(hex) {
   set('--accent-soft', thHex(dark ? thMix(base, [19, 34, 36], 0.74) : thMix(base, W, 0.86)));
   set('--accent-2', thHex(thMix(acc, K, dark ? 0.15 : 0.3)));
   set('--acc-rgb', acc.map(Math.round).join(','));
+  set('--side-d', thHex(thMix(base, K, 0.7)));
+  set('--side-d2', thHex(thMix(base, K, 0.82)));
   set('--hero-a', thHex(thMix(base, K, 0.12)));
   set('--hero-b', thHex(thMix(thHue(base, -14), W, 0.12)));
   set('--hero-c', thHex(thHue(thMix(base, K, 0.05), 38)));
@@ -1563,6 +1597,11 @@ function applyTheme(hex) {
   THEME_CUR = String(hex || THEME_DEF).toLowerCase();
 }
 let THEME_CUR = '';
+function themeCols(hex) {
+  const b = thRgb(hex), W = [255, 255, 255], K = [0, 0, 0];
+  return `--a:${thHex(b)};--a2:${thHex(thMix(b, K, 0.32))};--l:${thHex(thMix(thHue(b, -8), W, 0.3))};--s:${thHex(thMix(b, W, 0.84))};--d:${thHex(thMix(b, K, 0.7))};--d2:${thHex(thMix(b, K, 0.82))}`;
+}
+const themeCard = (nm, h, on, side) => `<button type="button" class="th-card ${on ? 'on' : ''}" data-th="${h}" style="${themeCols(h)}" title="${nm} ${h}"><span class="thc-prev ${side === 'dark' ? 'dk' : ''}"><i class="thc-side"><b></b><b></b><b></b></i><span class="thc-main"><b class="thc-bar"></b><span class="thc-chips"><i></i><i class="am"></i><i class="so"></i></span></span></span><span class="thc-foot"><span>${nm}</span>${on ? '<em>\u0110ang d\u00f9ng</em>' : ''}</span></button>`;
 function themeSaved() { try { return localStorage.getItem('hd_theme') || ''; } catch (e) { return ''; } }
 function themeUse(hex, keep) { if (!/^#[0-9a-f]{6}$/i.test(String(hex || ''))) hex = THEME_DEF; if (keep) { try { localStorage.setItem('hd_theme', hex); } catch (e) {} } if (String(hex).toLowerCase() !== THEME_CUR) applyTheme(hex); }
 themeUse(themeSaved() || THEME_DEF);
@@ -1615,7 +1654,7 @@ function render() {
   window.__booted = true;
   const v = route();
   const pend = S.bookings.filter(b => b.status === 'pending').length;
-  $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${logoSvg(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
+  $('#root').innerHTML = `<div class="app side-${((S.settings || {}).theme || {}).side === 'dark' ? 'dark' : 'light'}"><aside class="side"><div class="brand">${logoSvg(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
   <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${navBadge(k)}</a>`).join('')}</nav>
   <div class="foot">
    <a class="fl" href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
@@ -4037,10 +4076,10 @@ function bindReport() {
 function themeForm() {
   const th = S.settings.theme || {}, cur = String(th.accent || THEME_DEF).toLowerCase(), n = Math.max(3, Math.min(5, +th.dock || 4));
   const items = dockKeys(), opts = VIEWS.map(([k, l]) => [k, l]);
-  return `<form class="panel" id="sth"><h2>M\u00e0u ch\u1ee7 \u0111\u1ea1o</h2><div class="sub">Ch\u1ecdn m\u1ed9t b\u1ea3ng m\u00e0u ho\u1eb7c m\u00e0u t\u00f9y \u00fd. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
-    <div class="th-grid">${THEMES.map(([nm, h]) => `<button type="button" class="th-sw ${cur === h ? 'on' : ''}" data-th="${h}" style="--sw:${h}" title="${nm} ${h}"><i></i><span>${nm}</span></button>`).join('')}
-      <label class="th-sw th-cus ${THEMES.some(t => t[1] === cur) ? '' : 'on'}" title="Ch\u1ecdn m\u00e0u t\u00f9y \u00fd"><i style="--sw:${cur}"><input type="color" id="th-c" value="${cur}"></i><span>M\u00e0u t\u00f9y ch\u1ecdn</span></label></div>
-    <div class="th-prev"><span class="btn pri sm">N\u00fat ch\u00ednh</span><span class="btn sm">N\u00fat ph\u1ee5</span><span class="tag th-tag">Nh\u00e3n</span><a href="#" onclick="return false">\u0110\u01b0\u1eddng d\u1eabn</a><span class="th-bar"><i></i></span><code id="th-hex">${cur}</code></div>
+  return `<form class="panel" id="sth"><h2>B\u1ed9 m\u00e0u giao di\u1ec7n</h2><div class="sub">Ch\u1ecdn m\u1ed9t b\u1ed9 m\u00e0u c\u00f3 s\u1eb5n ho\u1eb7c m\u00e0u t\u00f9y \u00fd. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
+    <div class="th-side-row"><span>Thanh menu b\u00ean tr\u00e1i (m\u00e1y t\u00ednh)</span><span class="seg" id="th-side"><button type="button" data-side="light" class="${th.side === 'dark' ? '' : 'on'}">S\u00e1ng</button><button type="button" data-side="dark" class="${th.side === 'dark' ? 'on' : ''}">\u0110\u1eadm theo b\u1ed9 m\u00e0u</button></span></div>
+    <div class="th-cards" id="th-cards">${THEMES.map(([nm, h]) => themeCard(nm, h, cur === h, th.side)).join('')}
+      <label class="th-card th-cus ${THEMES.some(t => t[1] === cur) ? '' : 'on'}" style="${themeCols(cur)}" title="Ch\u1ecdn m\u00e0u t\u00f9y \u00fd"><span class="thc-prev ${th.side === 'dark' ? 'dk' : ''}"><i class="thc-side"><b></b><b></b><b></b></i><span class="thc-main"><b class="thc-bar"></b><span class="thc-chips"><i></i><i class="am"></i><i class="so"></i></span></span><span class="thc-pick">B\u1ea5m \u0111\u1ec3 ch\u1ecdn m\u00e0u</span></span><span class="thc-foot"><span>M\u00e0u t\u00f9y ch\u1ecdn <code id="th-hex">${cur}</code></span>${THEMES.some(t => t[1] === cur) ? '' : '<em>\u0110ang d\u00f9ng</em>'}</span><input type="color" id="th-c" value="${cur}"></label></div>
     <h2 style="margin-top:20px">Thanh menu d\u01b0\u1edbi tr\u00ean \u0111i\u1ec7n tho\u1ea1i</h2><div class="sub">S\u1ed1 m\u1ee5c hi\u1ec7n \u1edf thanh d\u01b0\u1edbi m\u00e0n h\u00ecnh \u0111i\u1ec7n tho\u1ea1i; c\u00e1c m\u1ee5c c\u00f2n l\u1ea1i n\u1eb1m trong n\u00fat <b>Th\u00eam</b>. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 th\u1ea5y nh\u1eefng m\u1ee5c vai tr\u00f2 c\u1ee7a m\u00ecnh \u0111\u01b0\u1ee3c d\u00f9ng; \u00f4 \u0111\u1ec3 tr\u1ed1ng th\u00ec ph\u1ea7n m\u1ec1m t\u1ef1 ch\u1ecdn.</div>
     <div class="fg"><label>S\u1ed1 m\u1ee5c tr\u00ean thanh d\u01b0\u1edbi<select id="th-dn">${[3, 4, 5].map(x => `<option value="${x}" ${x === n ? 'selected' : ''}>${x} m\u1ee5c + n\u00fat Th\u00eam</option>`).join('')}</select></label></div>
     <div class="th-slots" id="th-slots">${[0, 1, 2, 3, 4].map(i => `<label class="${i < n ? '' : 'off'}">V\u1ecb tr\u00ed ${i + 1}<select data-slot="${i}"><option value="">T\u1ef1 \u0111\u1ed9ng</option>${opts.map(([k, l]) => `<option value="${k}" ${(th.dockItems || [])[i] === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
@@ -4049,17 +4088,23 @@ function themeForm() {
 }
 function bindThemeForm() {
   const f = $('#sth'); if (!f) return;
-  let pick = String(((S.settings.theme || {}).accent) || THEME_DEF).toLowerCase();
-  const mark = h => { pick = h; f.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === h)); f.querySelector('.th-cus').classList.toggle('on', !THEMES.some(t => t[1] === h)); f.querySelector('.th-cus i').style.setProperty('--sw', h); $('#th-c').value = h; $('#th-hex').textContent = h; applyTheme(h); };
+  let pick = String(((S.settings.theme || {}).accent) || THEME_DEF).toLowerCase(), side = ((S.settings.theme || {}).side) === 'dark' ? 'dark' : 'light';
+  const mark = h => {
+    pick = h; const preset = THEMES.some(t => t[1] === h);
+    f.querySelectorAll('[data-th]').forEach(b => { const on = b.dataset.th === h; b.classList.toggle('on', on); const ft = b.querySelector('.thc-foot'); const em = ft.querySelector('em'); if (on && !em) ft.insertAdjacentHTML('beforeend', '<em>\u0110ang d\u00f9ng</em>'); if (!on && em) em.remove(); });
+    const cu = f.querySelector('.th-cus'); cu.classList.toggle('on', !preset); cu.setAttribute('style', themeCols(h)); const cem = cu.querySelector('.thc-foot em'); if (!preset && !cem) cu.querySelector('.thc-foot').insertAdjacentHTML('beforeend', '<em>\u0110ang d\u00f9ng</em>'); if (preset && cem) cem.remove();
+    $('#th-c').value = h; $('#th-hex').textContent = h; applyTheme(h);
+  };
+  f.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { side = b.dataset.side; f.querySelectorAll('[data-side]').forEach(x => x.classList.toggle('on', x === b)); f.querySelectorAll('.thc-prev').forEach(p => p.classList.toggle('dk', side === 'dark')); const ap = document.querySelector('.app'); if (ap) { ap.classList.toggle('side-dark', side === 'dark'); ap.classList.toggle('side-light', side !== 'dark'); } });
   f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => mark(b.dataset.th));
   $('#th-c').oninput = e => mark(e.target.value.toLowerCase());
   const slots = () => [...f.querySelectorAll('[data-slot]')].map(s => s.value);
   const prev = () => { const n = +$('#th-dn').value; f.querySelectorAll('#th-slots label').forEach((l, i) => l.classList.toggle('off', i >= n)); const save = S.settings.theme; S.settings.theme = Object.assign({}, save, { dock: n, dockItems: slots().slice(0, n) }); const ks = dockKeys(); S.settings.theme = save; $('#th-ph').innerHTML = ks.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('') + `<span>${MORE_ICON}<em>Th\u00eam</em></span>`; };
   $('#th-dn').onchange = prev; f.querySelectorAll('[data-slot]').forEach(s => s.onchange = prev);
-  f.querySelector('[data-th-reset]').onclick = () => { mark(THEME_DEF); $('#th-dn').value = '4'; f.querySelectorAll('[data-slot]').forEach(s => { s.value = ''; }); prev(); };
+  f.querySelector('[data-th-reset]').onclick = () => { mark(THEME_DEF); f.querySelector('[data-side="light"]').click(); $('#th-dn').value = '4'; f.querySelectorAll('[data-slot]').forEach(s => { s.value = ''; }); prev(); };
   f.onsubmit = async e => {
     e.preventDefault(); const n = +$('#th-dn').value;
-    try { const r = await api('PUT', '/api/settings', { theme: { accent: pick, dock: n, dockItems: slots().slice(0, n).filter(Boolean) } }); S.settings = r.settings; THEME_CUR = ''; themeUse(pick, true); toast('\u0110\u00e3 l\u01b0u giao di\u1ec7n'); render(); }
+    try { const r = await api('PUT', '/api/settings', { theme: { accent: pick, side, dock: n, dockItems: slots().slice(0, n).filter(Boolean) } }); S.settings = r.settings; THEME_CUR = ''; themeUse(pick, true); toast('\u0110\u00e3 l\u01b0u giao di\u1ec7n'); render(); }
     catch (x) { fail(x); }
   };
 }
