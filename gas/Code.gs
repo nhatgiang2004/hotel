@@ -65,6 +65,7 @@ const DEFAULT_SETTINGS = {
   business: { name: 'H\u01b0\u1eddng \u0110\u1ed7', phone: '', address: 'S\u1ea7m S\u01a1n, Thanh H\u00f3a', checkInTime: '14:00', checkOutTime: '12:00' },
   pricing: { weekendPct: 20, weekendDays: [5, 6], seasons: [] },
   deposit: { pct: 30 },
+  theme: { accent: '#0b6e75', dock: 4, dockItems: [] },
   bank: { bin: '', acc: '', name: '' },
   policy: { holdHours: 24, freeCancelDays: 3, cancelFeePct: 50, noshowNights: 1, earlyPct: 30, latePct: 30, extraGuestFee: 150000, defaultCap: 2, maxDiscountPct: 10, inspectOnCheckout: true },
   ota: { booking: 15, agoda: 18, traveloka: 15, other: 0 },
@@ -1027,7 +1028,7 @@ function route(method, pattern, roles, fn) {
   ROUTES.push({ method, re, keys, roles, fn });
 }
 /* PHIEN BAN: tang moi lan cap nhat code. Hien o goc duoi thanh menu, man hinh dang nhap, trang goi mon. */
-const APP_VERSION = '2026.12.09.2';
+const APP_VERSION = '2026.12.09.3';
 /* \u0110\u1ecba ch\u1ec9 giao di\u1ec7n tr\u00ean GitHub Pages. Khi Apps Script ch\u1ec9 c\u00f2n file .gs (kh\u00f4ng c\u00f3 App, Khach, Menu, Web, Css), m\u1edf link /exec s\u1ebd chuy\u1ec3n sang \u0111\u00e2y. */
 const GITHUB_PAGES = 'https://nhatgiang2004.github.io/hotel/';
 const APP_BUILD = '09/12/2026';
@@ -1045,7 +1046,9 @@ function verInfo() {
   try { here = ScriptApp.getService().getUrl(); } catch (e) {}
   try { main = appUrl(); } catch (e) {}
   const norm = u => String(u || '').replace(/[/]u[/]\d+[/]/, '/').replace(/[/](dev|exec)$/, '');
-  return { version: APP_VERSION, build: APP_BUILD, latest, latestAt: at, appUrl: main, isMain: !!here && norm(here) === norm(main), isDev: /[/]dev$/.test(here) };
+  let accent = '';
+  try { accent = getSetting('theme').accent || ''; } catch (e) {}
+  return { accent, version: APP_VERSION, build: APP_BUILD, latest, latestAt: at, appUrl: main, isMain: !!here && norm(here) === norm(main), isDev: /[/]dev$/.test(here) };
 }
 /** Chay trong trinh soan thao de xem phien ban; dat lai moc "ban moi nhat" neu can quay ve ban cu. */
 function xemPhienBan() { Logger.log(JSON.stringify(verInfo(), null, 2)); }
@@ -1166,6 +1169,13 @@ route('PUT', '/api/settings', ADMIN, req => {
   if (b.pricing) {
     const seasons = (b.pricing.seasons || []).filter(s => isDate(s.from) && isDate(s.to) && s.to >= s.from).map(s => ({ name: String(s.name || '').slice(0, 60), from: s.from, to: s.to, pct: +s.pct || 0 }));
     setSetting('pricing', { weekendPct: +b.pricing.weekendPct || 0, weekendDays: (b.pricing.weekendDays || [5, 6]).map(Number).filter(n => n >= 0 && n <= 6), seasons });
+  }
+  if (b.theme) {
+    const t = b.theme, cur = getSetting('theme');
+    if (t.accent !== undefined) { if (!/^#[0-9a-f]{6}$/i.test(String(t.accent))) throw new HttpError(400, 'M\u00e0u ch\u1ee7 \u0111\u1ea1o kh\u00f4ng h\u1ee3p l\u1ec7'); cur.accent = String(t.accent).toLowerCase(); }
+    if (t.dock !== undefined) cur.dock = Math.max(3, Math.min(5, Math.round(+t.dock) || 4));
+    if (Array.isArray(t.dockItems)) cur.dockItems = t.dockItems.map(String).filter(x => /^[a-z-]{2,20}$/.test(x)).slice(0, 5);
+    setSetting('theme', cur);
   }
   if (b.deposit) setSetting('deposit', { pct: Math.max(0, Math.min(100, +b.deposit.pct || 0)) });
   if (b.bank) {

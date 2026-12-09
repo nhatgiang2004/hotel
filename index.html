@@ -8,7 +8,7 @@
 :root{
   --bg:#f3f6f6; --surface:#fff; --surface-2:#e8eeee; --line:#d3dddd;
   --ink:#10292c; --ink-2:#4a6265; --ink-3:#7d9194;
-  --accent:#0b6e75; --accent-ink:#fff; --accent-soft:#d6ecec;
+  --accent:#0b6e75; --accent-ink:#fff; --accent-soft:#d6ecec; --accent-2:#08494e; --acc-rgb:11,110,117;
   --ok:#2b7a3d; --ok-soft:#dcefdf; --warn:#a86a00; --warn-soft:#fbecc8; --bad:#b03a2e; --bad-soft:#f7dcd8;
   --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -248,7 +248,7 @@ nav a{cursor:pointer}
 /* ---- Logo va bieu tuong menu ---- */
 .brand{flex-direction:row;align-items:center;gap:10px}
 .brand .bt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.logo{flex:none;border-radius:11px;box-shadow:0 4px 12px rgba(11,110,117,.25)}
+.logo{flex:none;border-radius:11px;box-shadow:0 4px 12px rgba(var(--acc-rgb),.25)}
 .login-brand{padding:0}
 nav a{justify-content:flex-start;gap:10px}
 nav a .nl{flex:1}
@@ -960,7 +960,7 @@ details.inv[open]{padding-bottom:10px}
 .nh-mb-l{position:relative;display:inline-flex;align-items:center;gap:8px}
 .nh-mb-l svg{width:20px;height:20px}
 .nh-mb-l .nh-cartn{position:absolute;top:-8px;left:12px;right:auto;box-shadow:none}
-@keyframes nhflash{0%{box-shadow:0 0 0 0 rgba(15,118,110,.55)}100%{box-shadow:0 0 0 14px rgba(15,118,110,0)}}
+@keyframes nhflash{0%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),.55)}100%{box-shadow:0 0 0 14px rgba(var(--acc-rgb),0)}}
 .nh-flash{animation:nhflash .9s ease-out 2}
 @media (max-width:700px){.nh-pb{width:64px;min-height:58px}.nh-pb em{font-size:10.5px}}
 /* xoay ban / vat dung */
@@ -1093,9 +1093,9 @@ details.inv[open]{padding-bottom:10px}
 .ver-modal .vr{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
 .ver-modal .vr span{color:var(--ink-2)}
 /* dang nhap kieu moi */
-.lg-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px;background:radial-gradient(1200px 600px at 10% -10%,#dbe7ff 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,#e6efff 0%,transparent 55%),#f3f6fc}
+.lg-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px;background:radial-gradient(1200px 600px at 10% -10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,var(--accent-soft) 0%,transparent 55%),var(--bg)}
 .lg-card{width:100%;max-width:440px;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);border:1px solid #e6ebf5;border-radius:28px;padding:34px 30px 22px;box-shadow:0 30px 60px -30px rgba(13,42,110,.35),0 2px 6px rgba(13,42,110,.05);display:flex;flex-direction:column;gap:0}
-.lg-badge{width:72px;height:72px;border-radius:20px;background:#e8efff;color:#0b4fb3;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.lg-badge{width:72px;height:72px;border-radius:20px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
 .lg-badge svg{width:34px;height:34px}
 .lg-title{margin:0;text-align:center;font-size:30px;line-height:1.2;font-weight:800;color:#0b1b3a;letter-spacing:-.01em}
 .lg-sub{margin:10px 0 24px;text-align:center;color:#6b7690;font-size:15px}
@@ -1104,41 +1104,126 @@ details.inv[open]{padding-bottom:10px}
 .lg-in>svg{position:absolute;left:16px;width:21px;height:21px;color:#8a94a8;pointer-events:none}
 .lg-in input{width:100%;height:56px;box-sizing:border-box;border:1px solid #e1e6f0;border-radius:16px;background:#f7f8fc;padding:0 48px 0 48px;font:inherit;font-size:15.5px;color:#0b1b3a;transition:border-color .15s,box-shadow .15s,background .15s}
 .lg-in input::placeholder{color:#a0a8b8}
-.lg-in input:focus{outline:0;border-color:#0b4fb3;background:#fff;box-shadow:0 0 0 4px rgba(11,79,179,.12)}
-.lg-in input:focus+.pweye,.lg-in:focus-within>svg{color:#0b4fb3}
+.lg-in input:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(var(--acc-rgb),.12)}
+.lg-in input:focus+.pweye,.lg-in:focus-within>svg{color:var(--accent)}
 .lg-in .pweye{right:8px;color:#8a94a8}
 .lg-card label.lg-rem{flex-direction:row}.lg-card label.lg-l{display:block}.lg-rem{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:#1d2a44;margin:2px 0 18px;cursor:pointer}
-.lg-rem input{flex:none;width:20px;height:20px;accent-color:#0b4fb3;margin:0}
-.lg-btn{height:58px;border:0;border-radius:16px;background:linear-gradient(90deg,#0b4fb3 0%,#062f80 100%);color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 14px 28px -12px rgba(6,47,128,.6);transition:transform .12s,box-shadow .12s,filter .12s}
+.lg-rem input{flex:none;width:20px;height:20px;accent-color:var(--accent);margin:0}
+.lg-btn{height:58px;border:0;border-radius:16px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 14px 28px -12px rgba(var(--acc-rgb),.6);transition:transform .12s,box-shadow .12s,filter .12s}
 .lg-btn svg{width:20px;height:20px;transition:transform .15s}
-.lg-btn:hover{filter:brightness(1.07);box-shadow:0 18px 32px -12px rgba(6,47,128,.65)}
+.lg-btn:hover{filter:brightness(1.07);box-shadow:0 18px 32px -12px rgba(var(--acc-rgb),.65)}
 .lg-btn:hover svg{transform:translateX(3px)}
 .lg-btn:active{transform:translateY(1px)}
 .lg-btn:disabled{opacity:.85;cursor:wait}
 .lg-btn .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff}
 .lg-card #lerr{margin:-6px 0 14px}
-.lg-link{align-self:center;margin-top:16px;font-size:14px;color:#0b4fb3;text-decoration:none;font-weight:600}
+.lg-link{align-self:center;margin-top:16px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}
 .lg-link:hover{text-decoration:underline}
-.lg-tip{margin-top:18px;border:1px solid #e1e8f7;background:#f4f7ff;border-radius:16px;overflow:hidden}
-.lg-tip summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:14px;color:#0b2d6b}
+.lg-tip{margin-top:18px;border:1px solid var(--line);background:var(--accent-soft);border-radius:16px;overflow:hidden}
+.lg-tip summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
 .lg-tip summary::-webkit-details-marker{display:none}
-.lg-tip summary>svg{width:22px;height:22px;color:#0b4fb3;flex:none}
+.lg-tip summary>svg{width:22px;height:22px;color:var(--accent);flex:none}
 .lg-tip summary span{flex:1}
 .lg-tip .chev{display:flex;width:18px;height:18px;color:#6b7690;transition:transform .2s}
 .lg-tip .chev svg{width:18px;height:18px}
 .lg-tip[open] .chev{transform:rotate(180deg)}
 .lg-tip-b{padding:0 14px 12px;font-size:13.5px;color:#36415a;line-height:1.5}
 .lg-os{background:#fff;border:1px solid #e6ebf5;border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.lg-os.on{border-color:#9db8ee;box-shadow:0 0 0 3px rgba(11,79,179,.08)}
+.lg-os.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.08)}
 .lg-os>b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#0b1b3a}
-.lg-os>b svg{width:17px;height:17px;color:#0b4fb3}
+.lg-os>b svg{width:17px;height:17px;color:var(--accent)}
 .lg-os ol{margin:6px 0 0;padding-left:20px}
 .lg-os li{margin:2px 0}
-.lg-os li svg{width:15px;height:15px;vertical-align:-2px;color:#0b4fb3}
+.lg-os li svg{width:15px;height:15px;vertical-align:-2px;color:var(--accent)}
 .lg-tip-b p{margin:4px 2px 8px}
-.lg-tip-x{border:0;background:none;color:#0b4fb3;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
+.lg-tip-x{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
 .lg-card .login-ver{margin-top:14px}
 @media (max-width:480px){.lg-card{padding:26px 18px 18px;border-radius:22px}.lg-title{font-size:25px}.lg-badge{width:62px;height:62px}}
+/* ===== Giao dien dien thoai: thanh menu duoi + nut Them ===== */
+.tb-brand{display:none}
+.dock{display:none}
+.tb-me[data-more]{cursor:default}
+@media (max-width:760px){
+  .app{display:block}
+  .app>.side{display:none}
+  main{padding:0 14px calc(92px + env(safe-area-inset-bottom))}
+  .topbar{position:sticky;top:0;z-index:40;margin:0 -14px 12px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;justify-content:flex-start;gap:6px;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+  .tb-brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+  .tb-brand .logo{width:30px;height:30px;flex:none}
+  .tb-brand b{font-size:16.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tbtn{display:none}
+  .tb-me{margin:0;cursor:pointer}
+  .tb-me>span:not(.av){display:none}
+  .tb-me .av{width:34px;height:34px;font-size:12.5px;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent-soft)}
+  .dock{display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;padding:5px;gap:0;border-radius:24px;border:1px solid var(--line);background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 16px 34px -14px rgba(15,23,42,.38),0 2px 6px rgba(15,23,42,.06)}
+  .dock a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 0 7px;border-radius:18px;color:var(--ink-3);text-decoration:none;font-size:clamp(9px,2.5vw,10.5px);font-weight:600;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .1s}
+  .dock a .ni{width:23px;height:23px;transition:transform .2s}
+  .dock.n6 a{font-size:9px;letter-spacing:-.03em}.dock.n6 a .ni{width:21px;height:21px}
+  .dock a .dkl{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock a.on{color:var(--accent);background:var(--accent-soft)}
+  .dock a.on .ni{transform:translateY(-1px) scale(1.06)}
+  .dock a:active{transform:scale(.94)}
+  .dock .cnt,.dock .nb-nc{position:absolute;top:3px;left:calc(50% + 6px);margin:0;min-width:17px;height:17px;padding:0 5px;font-size:10px;line-height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#dc2626;color:#fff;box-shadow:0 0 0 2px var(--surface)}
+  .dock .nb-nc[hidden]{display:none}
+  .nh-mbar{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+  #nhbody{padding-bottom:80px}
+  .ver-bar{bottom:calc(86px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .wsave{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .k-banner{top:64px}
+  .head{flex-wrap:wrap;gap:10px}
+  .head h1{font-size:20px}
+  .panel{border-radius:16px}
+}
+.msheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.msheet .ms-bg{position:absolute;inset:0;background:rgba(15,23,42,.45);animation:msfade .2s ease}
+.msheet .ms-pn{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:6px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 40px -20px rgba(15,23,42,.4);animation:msup .26s cubic-bezier(.2,.8,.2,1)}
+.msheet.out .ms-pn{animation:msdown .18s ease forwards}.msheet.out .ms-bg{opacity:0;transition:opacity .18s}
+@keyframes msfade{from{opacity:0}}@keyframes msup{from{transform:translateY(100%)}}@keyframes msdown{to{transform:translateY(100%)}}
+.ms-grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 12px}
+.ms-me{display:flex;align-items:center;gap:12px;padding:2px 2px 14px;border-bottom:1px solid var(--line)}
+.ms-me .av{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--hero-b),var(--hero-c))}
+.ms-me div{flex:1;min-width:0;display:flex;flex-direction:column}
+.ms-me b{font-size:15.5px}.ms-me div span{font-size:12.5px;color:var(--ink-3)}
+.ms-x{border:0;background:var(--surface-2);color:var(--ink-2);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.ms-h{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:14px 2px 6px}
+.ms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ms-grid a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--ink-2);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ms-grid a i{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
+.ms-grid a i .ni{width:24px;height:24px}
+.ms-grid a.on i{background:var(--accent);color:var(--accent-ink)}
+.ms-grid a:active{background:var(--surface-2)}
+.ms-grid .cnt,.ms-grid .nb-nc{position:absolute;top:2px;right:calc(50% - 32px);background:#dc2626;color:#fff;min-width:18px;height:18px;border-radius:9px;font-size:10.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;margin:0}
+.ms-list{margin-top:12px;border-top:1px solid var(--line)}
+.ms-list a{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.ms-list a .ti{width:20px;height:20px;color:var(--ink-3)}
+.ms-list a.bad,.ms-list a.bad .ti{color:var(--bad)}
+.ms-ver{margin-top:8px}.ms-ver .ver{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);text-decoration:none;padding:6px 4px}
+.ms-ver .ver i{width:7px;height:7px;border-radius:50%;background:#94a3b8}.ms-ver .ver.vb-ok i{background:#16a34a}
+.ms-ver .ver em{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:6px;background:#dcfce7;color:#15803d;margin-left:auto;font-weight:700}
+/* ===== Chon mau chu dao ===== */
+.th-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:12px 0 14px}
+.th-sw{font:inherit;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;color:var(--ink-2);font-size:12.5px;font-weight:600;transition:border-color .15s,box-shadow .15s,transform .1s}
+.th-sw i{position:relative;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,color-mix(in srgb,var(--sw) 70%,#fff) 0%,var(--sw) 55%,color-mix(in srgb,var(--sw) 75%,#000) 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.th-sw:hover{transform:translateY(-1px);border-color:var(--sw,var(--accent))}
+.th-sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;color:var(--ink)}
+.th-sw.on i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translate(-50%,-65%) rotate(-45deg)}
+.th-cus i{background:conic-gradient(from 0deg,#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444)}
+.th-cus.on i{background:var(--sw)}
+.th-cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.th-prev{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+.th-prev .th-tag{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.th-prev .th-bar{width:90px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.th-prev .th-bar i{display:block;width:64%;height:100%;background:linear-gradient(90deg,var(--hero-b),var(--accent),var(--hero-c))}
+.th-prev code{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.th-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.th-slots label.off{display:none}
+.th-phone{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.th-ph-dock{display:flex;gap:2px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 10px 24px -14px rgba(15,23,42,.35)}
+.th-ph-dock span{display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;padding:6px 0;border-radius:16px;color:var(--ink-3);font-size:10px;font-weight:700}
+.th-ph-dock span:first-child{background:var(--accent-soft);color:var(--accent)}
+.th-ph-dock .ni{width:21px;height:21px}.th-ph-dock em{font-style:normal;white-space:nowrap}
+.th-phone small{color:var(--ink-3)}
+@media (max-width:760px){.th-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.th-sw{padding:9px 2px 8px;font-size:10.5px;gap:5px;border-radius:12px}.th-sw i{width:32px;height:32px}.th-sw.on i::after{width:10px;height:6px}.th-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.th-ph-dock span{width:52px}.th-prev code{margin-left:0}}
 </style>
 
 </head>
@@ -1177,7 +1262,7 @@ const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbyZQk1CPv5lsHOD
 const IS_STATIC = !!STATIC_API;
 const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbyZQk1CPv5lsHODDJUxDxqg7Vldv4L8VvDYLu7bPQ1mZu-makUpaphaKwRVYrMNDbxd\/exec";
 const START_VIEW = IS_STATIC ? (new URLSearchParams(location.search).get('v') || '') : '';
-const APP_VER = "2026.12.09.2";
+const APP_VER = "2026.12.09.3";
 'use strict';
 /* H\u01b0\u1eddng \u0110\u1ed7 PMS \u2013 giao di\u1ec7n nh\u00e2n vi\u00ean */
 
@@ -1296,6 +1381,7 @@ function showLogin(msg) {
     <a class="lg-link" href="${bookHref()}" target="_blank" rel="noopener">Trang \u0111\u1eb7t ph\u00f2ng cho kh\u00e1ch \u2197</a>
     ${tip}
     <div class="login-ver">Phi\u00ean b\u1ea3n ${esc(APP_VER || '?')}</div></form></div>`;
+  themeUse(themeSaved() || THEME_DEF);
   verBanner();
   const tx = document.querySelector('[data-tipoff]'); if (tx) tx.onclick = () => { try { localStorage.setItem('hd_tip_icon', '0'); } catch (x) {} tx.closest('details').open = false; };
   const eye = $('#lpeye'), lp = $('#lp');
@@ -1392,7 +1478,7 @@ const navIcon = k => `<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="cu
 let LOGO_N = 0;
 function logoSvg(size) {
   const id = 'lg' + (++LOGO_N);
-  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a89e"/><stop offset=".55" stop-color="#0b6e75"/><stop offset="1" stop-color="#2a5db0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hero-b,#16a89e)"/><stop offset=".55" style="stop-color:var(--accent,#0b6e75)"/><stop offset="1" style="stop-color:var(--hero-c,#2a5db0)"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 const FOOT_ICON = {
   key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/>',
@@ -1430,20 +1516,98 @@ document.addEventListener('click', e => {
 });
 try { S.view = START_VIEW || sessionStorage.getItem('hd_view') || ''; } catch (x) { S.view = START_VIEW || ''; }
 
+/* ============ M\u00e0u ch\u1ee7 \u0111\u1ea1o ============ */
+const THEMES = [['Xanh ng\u1ecdc', '#0b6e75'], ['Xanh bi\u1ec3n', '#0e7490'], ['Xanh d\u01b0\u01a1ng', '#1d4ed8'], ['Xanh ho\u00e0ng gia', '#0b4fb3'], ['Ch\u00e0m', '#4338ca'], ['T\u00edm', '#7c3aed'], ['H\u1ed3ng sen', '#be185d'], ['\u0110\u1ecf \u0111\u00f4', '#b91c1c'], ['Cam \u0111\u1ea5t', '#c2410c'], ['V\u00e0ng \u0111\u1ed3ng', '#a16207'], ['Xanh l\u00e1', '#15803d'], ['Xanh r\u00eau', '#4d7c0f'], ['N\u00e2u c\u00e0 ph\u00ea', '#7c4a2d'], ['Than ch\u00ec', '#334155']];
+const THEME_DEF = '#0b6e75';
+function thRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = parseInt(m ? m[1] : THEME_DEF.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const thHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+const thMix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+function thHue(c, deg) {
+  let [r, g, b] = c.map(x => x / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0, s = 0;
+  if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  h = (h + deg + 360) % 360; const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m = l - C / 2;
+  const [p, q, w] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+  return [(p + m) * 255, (q + m) * 255, (w + m) * 255];
+}
+const thLum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+function applyTheme(hex) {
+  const base = thRgb(hex), W = [255, 255, 255], K = [0, 0, 0];
+  let dark = false; try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  const acc = dark ? thMix(base, W, thLum(base) < 0.12 ? 0.42 : 0.25) : (thLum(base) > 0.35 ? thMix(base, K, 0.28) : base);
+  const st = document.documentElement.style, set = (k, v) => st.setProperty(k, v);
+  set('--accent', thHex(acc));
+  set('--accent-ink', thLum(acc) > 0.45 ? '#0b1b1d' : '#ffffff');
+  set('--accent-soft', thHex(dark ? thMix(base, [19, 34, 36], 0.74) : thMix(base, W, 0.86)));
+  set('--accent-2', thHex(thMix(acc, K, dark ? 0.15 : 0.3)));
+  set('--acc-rgb', acc.map(Math.round).join(','));
+  set('--hero-a', thHex(thMix(base, K, 0.12)));
+  set('--hero-b', thHex(thMix(thHue(base, -14), W, 0.12)));
+  set('--hero-c', thHex(thHue(thMix(base, K, 0.05), 38)));
+  try { let m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = thHex(acc); } catch (e) {}
+  THEME_CUR = String(hex || THEME_DEF).toLowerCase();
+}
+let THEME_CUR = '';
+function themeSaved() { try { return localStorage.getItem('hd_theme') || ''; } catch (e) { return ''; } }
+function themeUse(hex, keep) { if (!/^#[0-9a-f]{6}$/i.test(String(hex || ''))) hex = THEME_DEF; if (keep) { try { localStorage.setItem('hd_theme', hex); } catch (e) {} } if (String(hex).toLowerCase() !== THEME_CUR) applyTheme(hex); }
+themeUse(themeSaved() || THEME_DEF);
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const h = THEME_CUR; THEME_CUR = ''; themeUse(h); }); } catch (e) {}
+
+/* ============ Thanh menu d\u01b0\u1edbi (\u0111i\u1ec7n tho\u1ea1i) ============ */
+const DOCK_DEF = ['tong-quan', 'so-do', 'dat-phong', 'nha-hang', 'lich', 'bep', 'su-co', 'bao-cao', 'tam-tru', 'phan-tich', 'ota', 'cai-dat', 'nhan-vien', 'website', 'nhat-ky'];
+const navLabel = k => { const x = VIEWS.find(v => v[0] === k); return x ? x[1] : ''; };
+const DOCK_SHORT = { 'tong-quan': 'T\u1ed5ng quan', 'so-do': 'S\u01a1 \u0111\u1ed3', 'su-co': 'S\u1ef1 c\u1ed1', 'nha-hang': 'Nh\u00e0 h\u00e0ng', bep: 'B\u1ebfp', lich: 'L\u1ecbch', 'dat-phong': '\u0110\u1eb7t ph\u00f2ng', 'tam-tru': 'L\u01b0u tr\u00fa', ota: 'OTA', 'phan-tich': 'Ph\u00e2n t\u00edch', 'bao-cao': 'B\u00e1o c\u00e1o', website: 'Website', 'cai-dat': 'C\u00e0i \u0111\u1eb7t', 'nhan-vien': 'Nh\u00e2n vi\u00ean', 'nhat-ky': 'Nh\u1eadt k\u00fd' };
+function navBadge(k) {
+  const pend = S.bookings ? S.bookings.filter(b => b.status === 'pending').length : 0;
+  return (k === 'dat-phong' && pend ? `<span class="cnt">${pend}</span>` : '') + (k === 'su-co' && S.openTickets ? `<span class="cnt">${S.openTickets}</span>` : '') + (k === 'bep' || k === 'nha-hang' ? nbNavC(k) : '');
+}
+function dockKeys() {
+  const th = (S.settings && S.settings.theme) || {}, n = Math.max(3, Math.min(5, +th.dock || 4)), ok = VIEWS.filter(allowed).map(v => v[0]), out = [];
+  (th.dockItems || []).concat(DOCK_DEF, ok).forEach(k => { if (out.length < n && ok.includes(k) && !out.includes(k)) out.push(k); });
+  return out;
+}
+const MORE_ICON = '<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="7.6" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16.4" cy="12" r=".9" fill="currentColor"/></svg>';
+function dockHtml(v) {
+  const ks = dockKeys(), inDock = ks.includes(v);
+  return `<nav class="dock n${ks.length + 1}" style="--dn:${ks.length + 1}" aria-label="Menu ch\u00ednh">${ks.map(k => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="dkl">${DOCK_SHORT[k] || navLabel(k)}</span>${navBadge(k)}</a>`).join('')}<a href="#" data-more class="${inDock ? '' : 'on'}">${MORE_ICON}<span class="dkl">${inDock ? 'Th\u00eam' : esc(DOCK_SHORT[v] || 'Th\u00eam')}</span></a></nav>`;
+}
+function moreSheet() {
+  const app = document.querySelector('.app'); if (!app || app.querySelector('.msheet')) return;
+  const v = route(), ks = dockKeys(), rest = VIEWS.filter(allowed).filter(x => !ks.includes(x[0]));
+  const el = document.createElement('div'); el.className = 'msheet';
+  el.innerHTML = `<div class="ms-bg" data-msx></div><div class="ms-pn" role="dialog" aria-label="Menu"><div class="ms-grab"></div>
+    <div class="ms-me"><span class="av">${esc(initials(S.user.name || S.user.username))}</span><div><b>${esc(S.user.name || S.user.username)}</b><span>${esc(S.roles[S.user.role] || S.user.role)} \u00b7 ${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</span></div><button type="button" class="ms-x" data-msx aria-label="\u0110\u00f3ng">\u00d7</button></div>
+    ${rest.length ? `<div class="ms-h">Ch\u1ee9c n\u0103ng kh\u00e1c</div><div class="ms-grid">${rest.map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}"><i>${navIcon(k)}</i><span>${l}</span>${navBadge(k)}</a>`).join('')}</div>` : ''}
+    <div class="ms-list">
+      <a href="#" data-pw>${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a>
+      ${S.user.role === 'admin' ? `<a href="${esc(viewHref('cai-dat'))}" data-v="cai-dat" data-thgo>${footIcon('globe', 'ti')}<span>M\u00e0u ch\u1ee7 \u0111\u1ea1o &amp; thanh menu</span></a>` : ''}
+      <a href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Xem website</span></a>
+      ${S.publicBooking ? `<a href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span></a>` : ''}
+      ${S.sheetUrl ? `<a href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet', 'ti')}<span>M\u1edf Google Sheets</span></a>` : ''}
+      <a href="#" data-logout class="bad">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a>
+    </div><div class="ms-ver">${verFootHtml()}</div></div>`;
+  app.appendChild(el);
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.querySelectorAll('[data-msx]').forEach(x => x.onclick = close);
+  el.querySelectorAll('a[data-v]').forEach(x => x.addEventListener('click', () => { if (x.hasAttribute('data-thgo')) TAB.set = 'giao-dien'; el.remove(); }));
+  el.querySelectorAll('[data-pw]').forEach(x => x.onclick = e => { e.preventDefault(); el.remove(); pwModal(); });
+  el.querySelectorAll('[data-logout]').forEach(x => x.onclick = async e => { e.preventDefault(); el.remove(); await api('POST', '/api/logout').catch(() => {}); setToken(''); showLogin(); });
+  el.querySelectorAll('[data-ver]').forEach(x => x.onclick = e => { e.preventDefault(); el.remove(); verModal(); });
+}
 function render() {
   if (!S.loaded) return;
+  themeUse(((S.settings || {}).theme || {}).accent, true);
   window.__booted = true;
   const v = route();
   const pend = S.bookings.filter(b => b.status === 'pending').length;
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${logoSvg(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
-  <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${k === 'dat-phong' && pend ? `<span class="cnt">${pend}</span>` : ''}${k === 'su-co' && S.openTickets ? `<span class="cnt">${S.openTickets}</span>` : ''}${k === 'bep' || k === 'nha-hang' ? nbNavC(k) : ''}</a>`).join('')}</nav>
+  <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${navBadge(k)}</a>`).join('')}</nav>
   <div class="foot">
    <a class="fl" href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
    ${S.publicBooking ? `<a class="fl" href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span>${footIcon('ext', 'x')}</a>` : ''}
    ${S.sheetUrl ? `<a class="fl" href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet')}<span>M\u1edf Google Sheets</span>${footIcon('ext', 'x')}</a>` : ''}
    ${verFootHtml()}
   </div></aside>
-  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar">${nbHtml()}<span class="tb-me"><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main></div>`;
+  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar"><span class="tb-brand">${logoSvg(30)}<b>${esc(navLabel(v) || '')}</b></span>${nbHtml()}<span class="tb-me" data-more><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main>${dockHtml(v)}</div>`;
   bindCommon();
   (BIND[v] || (() => {}))();
 }
@@ -1475,6 +1639,7 @@ function bindCommon() {
   nbBind(); if (NB.seenQr < 0 && nbRoles()) setTimeout(nbPoll, 1500);
   root.querySelectorAll('[data-logout]').forEach(x => x.onclick = async e => { e.preventDefault(); await api('POST', '/api/logout').catch(() => {}); setToken(''); showLogin(); });
   root.querySelectorAll('[data-pw]').forEach(x => x.onclick = e => { e.preventDefault(); pwModal(); });
+  root.querySelectorAll('[data-more]').forEach(x => x.onclick = e => { e.preventDefault(); if (innerWidth <= 760 || x.tagName === 'A') moreSheet(); });
   root.querySelectorAll('[data-new]').forEach(x => x.onclick = () => bookingForm());
   root.querySelectorAll('[data-open]').forEach(x => x.onclick = () => detailModal(+x.dataset.open));
 }
@@ -3853,6 +4018,35 @@ function bindReport() {
 }
 
 /* ============ C\u00e0i \u0111\u1eb7t ============ */
+function themeForm() {
+  const th = S.settings.theme || {}, cur = String(th.accent || THEME_DEF).toLowerCase(), n = Math.max(3, Math.min(5, +th.dock || 4));
+  const items = dockKeys(), opts = VIEWS.map(([k, l]) => [k, l]);
+  return `<form class="panel" id="sth"><h2>M\u00e0u ch\u1ee7 \u0111\u1ea1o</h2><div class="sub">Ch\u1ecdn m\u1ed9t b\u1ea3ng m\u00e0u ho\u1eb7c m\u00e0u t\u00f9y \u00fd. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
+    <div class="th-grid">${THEMES.map(([nm, h]) => `<button type="button" class="th-sw ${cur === h ? 'on' : ''}" data-th="${h}" style="--sw:${h}" title="${nm} ${h}"><i></i><span>${nm}</span></button>`).join('')}
+      <label class="th-sw th-cus ${THEMES.some(t => t[1] === cur) ? '' : 'on'}" title="Ch\u1ecdn m\u00e0u t\u00f9y \u00fd"><i style="--sw:${cur}"><input type="color" id="th-c" value="${cur}"></i><span>M\u00e0u t\u00f9y ch\u1ecdn</span></label></div>
+    <div class="th-prev"><span class="btn pri sm">N\u00fat ch\u00ednh</span><span class="btn sm">N\u00fat ph\u1ee5</span><span class="tag th-tag">Nh\u00e3n</span><a href="#" onclick="return false">\u0110\u01b0\u1eddng d\u1eabn</a><span class="th-bar"><i></i></span><code id="th-hex">${cur}</code></div>
+    <h2 style="margin-top:20px">Thanh menu d\u01b0\u1edbi tr\u00ean \u0111i\u1ec7n tho\u1ea1i</h2><div class="sub">S\u1ed1 m\u1ee5c hi\u1ec7n \u1edf thanh d\u01b0\u1edbi m\u00e0n h\u00ecnh \u0111i\u1ec7n tho\u1ea1i; c\u00e1c m\u1ee5c c\u00f2n l\u1ea1i n\u1eb1m trong n\u00fat <b>Th\u00eam</b>. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 th\u1ea5y nh\u1eefng m\u1ee5c vai tr\u00f2 c\u1ee7a m\u00ecnh \u0111\u01b0\u1ee3c d\u00f9ng; \u00f4 \u0111\u1ec3 tr\u1ed1ng th\u00ec ph\u1ea7n m\u1ec1m t\u1ef1 ch\u1ecdn.</div>
+    <div class="fg"><label>S\u1ed1 m\u1ee5c tr\u00ean thanh d\u01b0\u1edbi<select id="th-dn">${[3, 4, 5].map(x => `<option value="${x}" ${x === n ? 'selected' : ''}>${x} m\u1ee5c + n\u00fat Th\u00eam</option>`).join('')}</select></label></div>
+    <div class="th-slots" id="th-slots">${[0, 1, 2, 3, 4].map(i => `<label class="${i < n ? '' : 'off'}">V\u1ecb tr\u00ed ${i + 1}<select data-slot="${i}"><option value="">T\u1ef1 \u0111\u1ed9ng</option>${opts.map(([k, l]) => `<option value="${k}" ${(th.dockItems || [])[i] === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="th-phone"><div class="th-ph-dock" id="th-ph">${items.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('')}<span>${MORE_ICON}<em>Th\u00eam</em></span></div><small>Xem tr\u01b0\u1edbc thanh d\u01b0\u1edbi c\u1ee7a t\u00e0i kho\u1ea3n \u0111ang \u0111\u0103ng nh\u1eadp</small></div>
+    <div class="row end"><button type="button" class="btn" data-th-reset>V\u1ec1 m\u1eb7c \u0111\u1ecbnh</button><button class="btn pri">L\u01b0u giao di\u1ec7n</button></div></form>`;
+}
+function bindThemeForm() {
+  const f = $('#sth'); if (!f) return;
+  let pick = String(((S.settings.theme || {}).accent) || THEME_DEF).toLowerCase();
+  const mark = h => { pick = h; f.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === h)); f.querySelector('.th-cus').classList.toggle('on', !THEMES.some(t => t[1] === h)); f.querySelector('.th-cus i').style.setProperty('--sw', h); $('#th-c').value = h; $('#th-hex').textContent = h; applyTheme(h); };
+  f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => mark(b.dataset.th));
+  $('#th-c').oninput = e => mark(e.target.value.toLowerCase());
+  const slots = () => [...f.querySelectorAll('[data-slot]')].map(s => s.value);
+  const prev = () => { const n = +$('#th-dn').value; f.querySelectorAll('#th-slots label').forEach((l, i) => l.classList.toggle('off', i >= n)); const save = S.settings.theme; S.settings.theme = Object.assign({}, save, { dock: n, dockItems: slots().slice(0, n) }); const ks = dockKeys(); S.settings.theme = save; $('#th-ph').innerHTML = ks.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('') + `<span>${MORE_ICON}<em>Th\u00eam</em></span>`; };
+  $('#th-dn').onchange = prev; f.querySelectorAll('[data-slot]').forEach(s => s.onchange = prev);
+  f.querySelector('[data-th-reset]').onclick = () => { mark(THEME_DEF); $('#th-dn').value = '4'; f.querySelectorAll('[data-slot]').forEach(s => { s.value = ''; }); prev(); };
+  f.onsubmit = async e => {
+    e.preventDefault(); const n = +$('#th-dn').value;
+    try { const r = await api('PUT', '/api/settings', { theme: { accent: pick, dock: n, dockItems: slots().slice(0, n).filter(Boolean) } }); S.settings = r.settings; THEME_CUR = ''; themeUse(pick, true); toast('\u0110\u00e3 l\u01b0u giao di\u1ec7n'); render(); }
+    catch (x) { fail(x); }
+  };
+}
 function viewSettings() {
   const st = S.settings, bz = st.business, pr = st.pricing, bk = st.bank, rc = st.receipt || {};
   const known = S.banks.some(b => b[0] === bk.bin);
@@ -3868,6 +4062,7 @@ function viewSettings() {
    <datalist id="svc-groups">${[...new Set((S.services || []).map(x => x.group).concat(['Thu\u00ea xe', 'N\u01b0\u1edbc u\u1ed1ng', '\u0102n u\u1ed1ng', 'S\u1ef1 ki\u1ec7n', 'Gi\u1eb7t \u1ee7i', 'Kh\u00e1c']))].map(g => `<option value="${esc(g)}"></option>`).join('')}</datalist>
    <div class="tablewrap stick"><table class="svct"><thead><tr><th>Nh\u00f3m</th><th>T\u00ean d\u1ecbch v\u1ee5</th><th>\u0110\u01a1n v\u1ecb</th><th>Gi\u00e1 (\u20ab)</th><th>\u0110ang b\u00e1n</th><th></th></tr></thead><tbody id="svc-rows">${(S.services || []).map(svcRow).join('')}</tbody></table></div>
    <div class="row between"><button type="button" class="btn" data-svc-add>+ Th\u00eam d\u1ecbch v\u1ee5</button><button class="btn pri">L\u01b0u danh m\u1ee5c d\u1ecbch v\u1ee5</button></div></form>
+  ${themeForm()}
   <form class="panel" id="s1"><h2>Th\u00f4ng tin chung</h2>
    <div class="fg"><label>T\u00ean th\u01b0\u01a1ng hi\u1ec7u<input id="s-name" value="${esc(bz.name)}"></label><label>S\u1ed1 \u0111i\u1ec7n tho\u1ea1i / Zalo<input id="s-phone" value="${esc(bz.phone)}"></label>
    <label>\u0110\u1ecba ch\u1ec9<input id="s-addr" value="${esc(bz.address)}"></label><div class="fg"><label>Gi\u1edd nh\u1eadn ph\u00f2ng<input id="s-cin" value="${esc(bz.checkInTime)}"></label><label>Gi\u1edd tr\u1ea3 ph\u00f2ng<input id="s-cout" value="${esc(bz.checkOutTime)}"></label></div></div>
@@ -3946,7 +4141,7 @@ function svcRow(x) {
     <td><input data-f="unit" value="${esc(x.unit)}" placeholder="l\u1ea7n" style="width:90px"></td><td><input type="number" min="0" step="1000" data-f="price" value="${x.price || 0}" style="width:130px"></td>
     <td><label class="sw"><input type="checkbox" data-f="active" ${x.active ? 'checked' : ''}><i></i></label></td><td><button type="button" class="btn sm bad" data-svc-rm>X\u00f3a</button></td></tr>`;
 }
-const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']]];
+const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']], ['giao-dien', 'Giao di\u1ec7n', ['sth']]];
 function settingsTabs() {
   const main = document.querySelector('main'), head = main && main.querySelector('.head');
   if (!head || main.querySelector('[data-tabs="set"]')) return;
@@ -3963,6 +4158,7 @@ function settingsTabs() {
   bindTabs(main, 'set', show);
 }
 function bindSettings() {
+  bindThemeForm();
   settingsTabs();
   const s9 = $('#s9');
   if (s9) {
@@ -4161,7 +4357,7 @@ function verBanner() {
 async function verCheck() {
   if (document.hidden) return;
   if (IS_STATIC) { try { const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (res.ok) { const j = await res.json(); VER.web = String(j.version || ''); } } catch (e) {} }
-  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); } catch (e) { if (!IS_STATIC) return; }
+  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); if (VER.info && VER.info.accent && !S.loaded) themeUse(VER.info.accent, true); } catch (e) { if (!IS_STATIC) return; }
   document.querySelectorAll('[data-ver]').forEach(x => { x.outerHTML = verFootHtml(); });
   document.querySelectorAll('[data-ver]').forEach(x => x.onclick = e => { e.preventDefault(); verModal(); });
   verBanner();

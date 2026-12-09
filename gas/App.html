@@ -160,6 +160,7 @@ function showLogin(msg) {
     <a class="lg-link" href="${bookHref()}" target="_blank" rel="noopener">Trang \u0111\u1eb7t ph\u00f2ng cho kh\u00e1ch \u2197</a>
     ${tip}
     <div class="login-ver">Phi\u00ean b\u1ea3n ${esc(APP_VER || '?')}</div></form></div>`;
+  themeUse(themeSaved() || THEME_DEF);
   verBanner();
   const tx = document.querySelector('[data-tipoff]'); if (tx) tx.onclick = () => { try { localStorage.setItem('hd_tip_icon', '0'); } catch (x) {} tx.closest('details').open = false; };
   const eye = $('#lpeye'), lp = $('#lp');
@@ -256,7 +257,7 @@ const navIcon = k => `<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="cu
 let LOGO_N = 0;
 function logoSvg(size) {
   const id = 'lg' + (++LOGO_N);
-  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a89e"/><stop offset=".55" stop-color="#0b6e75"/><stop offset="1" stop-color="#2a5db0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hero-b,#16a89e)"/><stop offset=".55" style="stop-color:var(--accent,#0b6e75)"/><stop offset="1" style="stop-color:var(--hero-c,#2a5db0)"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><circle cx="46" cy="15" r="4.5" fill="#ffc861"/><path d="M15 29 L32 15 L49 29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 27v12h23V27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 39v-6h7v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M13 51c3.2 0 3.2-2.4 6.4-2.4s3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4 3.2-2.4 6.4-2.4 3.2 2.4 6.4 2.4" fill="none" stroke="#9fe8e1" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 const FOOT_ICON = {
   key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/>',
@@ -294,20 +295,98 @@ document.addEventListener('click', e => {
 });
 try { S.view = START_VIEW || sessionStorage.getItem('hd_view') || ''; } catch (x) { S.view = START_VIEW || ''; }
 
+/* ============ M\u00e0u ch\u1ee7 \u0111\u1ea1o ============ */
+const THEMES = [['Xanh ng\u1ecdc', '#0b6e75'], ['Xanh bi\u1ec3n', '#0e7490'], ['Xanh d\u01b0\u01a1ng', '#1d4ed8'], ['Xanh ho\u00e0ng gia', '#0b4fb3'], ['Ch\u00e0m', '#4338ca'], ['T\u00edm', '#7c3aed'], ['H\u1ed3ng sen', '#be185d'], ['\u0110\u1ecf \u0111\u00f4', '#b91c1c'], ['Cam \u0111\u1ea5t', '#c2410c'], ['V\u00e0ng \u0111\u1ed3ng', '#a16207'], ['Xanh l\u00e1', '#15803d'], ['Xanh r\u00eau', '#4d7c0f'], ['N\u00e2u c\u00e0 ph\u00ea', '#7c4a2d'], ['Than ch\u00ec', '#334155']];
+const THEME_DEF = '#0b6e75';
+function thRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = parseInt(m ? m[1] : THEME_DEF.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const thHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+const thMix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+function thHue(c, deg) {
+  let [r, g, b] = c.map(x => x / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0, s = 0;
+  if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  h = (h + deg + 360) % 360; const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m = l - C / 2;
+  const [p, q, w] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+  return [(p + m) * 255, (q + m) * 255, (w + m) * 255];
+}
+const thLum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+function applyTheme(hex) {
+  const base = thRgb(hex), W = [255, 255, 255], K = [0, 0, 0];
+  let dark = false; try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  const acc = dark ? thMix(base, W, thLum(base) < 0.12 ? 0.42 : 0.25) : (thLum(base) > 0.35 ? thMix(base, K, 0.28) : base);
+  const st = document.documentElement.style, set = (k, v) => st.setProperty(k, v);
+  set('--accent', thHex(acc));
+  set('--accent-ink', thLum(acc) > 0.45 ? '#0b1b1d' : '#ffffff');
+  set('--accent-soft', thHex(dark ? thMix(base, [19, 34, 36], 0.74) : thMix(base, W, 0.86)));
+  set('--accent-2', thHex(thMix(acc, K, dark ? 0.15 : 0.3)));
+  set('--acc-rgb', acc.map(Math.round).join(','));
+  set('--hero-a', thHex(thMix(base, K, 0.12)));
+  set('--hero-b', thHex(thMix(thHue(base, -14), W, 0.12)));
+  set('--hero-c', thHex(thHue(thMix(base, K, 0.05), 38)));
+  try { let m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = thHex(acc); } catch (e) {}
+  THEME_CUR = String(hex || THEME_DEF).toLowerCase();
+}
+let THEME_CUR = '';
+function themeSaved() { try { return localStorage.getItem('hd_theme') || ''; } catch (e) { return ''; } }
+function themeUse(hex, keep) { if (!/^#[0-9a-f]{6}$/i.test(String(hex || ''))) hex = THEME_DEF; if (keep) { try { localStorage.setItem('hd_theme', hex); } catch (e) {} } if (String(hex).toLowerCase() !== THEME_CUR) applyTheme(hex); }
+themeUse(themeSaved() || THEME_DEF);
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const h = THEME_CUR; THEME_CUR = ''; themeUse(h); }); } catch (e) {}
+
+/* ============ Thanh menu d\u01b0\u1edbi (\u0111i\u1ec7n tho\u1ea1i) ============ */
+const DOCK_DEF = ['tong-quan', 'so-do', 'dat-phong', 'nha-hang', 'lich', 'bep', 'su-co', 'bao-cao', 'tam-tru', 'phan-tich', 'ota', 'cai-dat', 'nhan-vien', 'website', 'nhat-ky'];
+const navLabel = k => { const x = VIEWS.find(v => v[0] === k); return x ? x[1] : ''; };
+const DOCK_SHORT = { 'tong-quan': 'T\u1ed5ng quan', 'so-do': 'S\u01a1 \u0111\u1ed3', 'su-co': 'S\u1ef1 c\u1ed1', 'nha-hang': 'Nh\u00e0 h\u00e0ng', bep: 'B\u1ebfp', lich: 'L\u1ecbch', 'dat-phong': '\u0110\u1eb7t ph\u00f2ng', 'tam-tru': 'L\u01b0u tr\u00fa', ota: 'OTA', 'phan-tich': 'Ph\u00e2n t\u00edch', 'bao-cao': 'B\u00e1o c\u00e1o', website: 'Website', 'cai-dat': 'C\u00e0i \u0111\u1eb7t', 'nhan-vien': 'Nh\u00e2n vi\u00ean', 'nhat-ky': 'Nh\u1eadt k\u00fd' };
+function navBadge(k) {
+  const pend = S.bookings ? S.bookings.filter(b => b.status === 'pending').length : 0;
+  return (k === 'dat-phong' && pend ? `<span class="cnt">${pend}</span>` : '') + (k === 'su-co' && S.openTickets ? `<span class="cnt">${S.openTickets}</span>` : '') + (k === 'bep' || k === 'nha-hang' ? nbNavC(k) : '');
+}
+function dockKeys() {
+  const th = (S.settings && S.settings.theme) || {}, n = Math.max(3, Math.min(5, +th.dock || 4)), ok = VIEWS.filter(allowed).map(v => v[0]), out = [];
+  (th.dockItems || []).concat(DOCK_DEF, ok).forEach(k => { if (out.length < n && ok.includes(k) && !out.includes(k)) out.push(k); });
+  return out;
+}
+const MORE_ICON = '<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="7.6" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16.4" cy="12" r=".9" fill="currentColor"/></svg>';
+function dockHtml(v) {
+  const ks = dockKeys(), inDock = ks.includes(v);
+  return `<nav class="dock n${ks.length + 1}" style="--dn:${ks.length + 1}" aria-label="Menu ch\u00ednh">${ks.map(k => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="dkl">${DOCK_SHORT[k] || navLabel(k)}</span>${navBadge(k)}</a>`).join('')}<a href="#" data-more class="${inDock ? '' : 'on'}">${MORE_ICON}<span class="dkl">${inDock ? 'Th\u00eam' : esc(DOCK_SHORT[v] || 'Th\u00eam')}</span></a></nav>`;
+}
+function moreSheet() {
+  const app = document.querySelector('.app'); if (!app || app.querySelector('.msheet')) return;
+  const v = route(), ks = dockKeys(), rest = VIEWS.filter(allowed).filter(x => !ks.includes(x[0]));
+  const el = document.createElement('div'); el.className = 'msheet';
+  el.innerHTML = `<div class="ms-bg" data-msx></div><div class="ms-pn" role="dialog" aria-label="Menu"><div class="ms-grab"></div>
+    <div class="ms-me"><span class="av">${esc(initials(S.user.name || S.user.username))}</span><div><b>${esc(S.user.name || S.user.username)}</b><span>${esc(S.roles[S.user.role] || S.user.role)} \u00b7 ${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</span></div><button type="button" class="ms-x" data-msx aria-label="\u0110\u00f3ng">\u00d7</button></div>
+    ${rest.length ? `<div class="ms-h">Ch\u1ee9c n\u0103ng kh\u00e1c</div><div class="ms-grid">${rest.map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}"><i>${navIcon(k)}</i><span>${l}</span>${navBadge(k)}</a>`).join('')}</div>` : ''}
+    <div class="ms-list">
+      <a href="#" data-pw>${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a>
+      ${S.user.role === 'admin' ? `<a href="${esc(viewHref('cai-dat'))}" data-v="cai-dat" data-thgo>${footIcon('globe', 'ti')}<span>M\u00e0u ch\u1ee7 \u0111\u1ea1o &amp; thanh menu</span></a>` : ''}
+      <a href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Xem website</span></a>
+      ${S.publicBooking ? `<a href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span></a>` : ''}
+      ${S.sheetUrl ? `<a href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet', 'ti')}<span>M\u1edf Google Sheets</span></a>` : ''}
+      <a href="#" data-logout class="bad">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a>
+    </div><div class="ms-ver">${verFootHtml()}</div></div>`;
+  app.appendChild(el);
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.querySelectorAll('[data-msx]').forEach(x => x.onclick = close);
+  el.querySelectorAll('a[data-v]').forEach(x => x.addEventListener('click', () => { if (x.hasAttribute('data-thgo')) TAB.set = 'giao-dien'; el.remove(); }));
+  el.querySelectorAll('[data-pw]').forEach(x => x.onclick = e => { e.preventDefault(); el.remove(); pwModal(); });
+  el.querySelectorAll('[data-logout]').forEach(x => x.onclick = async e => { e.preventDefault(); el.remove(); await api('POST', '/api/logout').catch(() => {}); setToken(''); showLogin(); });
+  el.querySelectorAll('[data-ver]').forEach(x => x.onclick = e => { e.preventDefault(); el.remove(); verModal(); });
+}
 function render() {
   if (!S.loaded) return;
+  themeUse(((S.settings || {}).theme || {}).accent, true);
   window.__booted = true;
   const v = route();
   const pend = S.bookings.filter(b => b.status === 'pending').length;
   $('#root').innerHTML = `<div class="app"><aside class="side"><div class="brand">${logoSvg(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
-  <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${k === 'dat-phong' && pend ? `<span class="cnt">${pend}</span>` : ''}${k === 'su-co' && S.openTickets ? `<span class="cnt">${S.openTickets}</span>` : ''}${k === 'bep' || k === 'nha-hang' ? nbNavC(k) : ''}</a>`).join('')}</nav>
+  <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${navBadge(k)}</a>`).join('')}</nav>
   <div class="foot">
    <a class="fl" href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
    ${S.publicBooking ? `<a class="fl" href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span>${footIcon('ext', 'x')}</a>` : ''}
    ${S.sheetUrl ? `<a class="fl" href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet')}<span>M\u1edf Google Sheets</span>${footIcon('ext', 'x')}</a>` : ''}
    ${verFootHtml()}
   </div></aside>
-  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar">${nbHtml()}<span class="tb-me"><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main></div>`;
+  <main class="${['tong-quan', 'bao-cao', 'phan-tich'].includes(v) ? 'dash' : ''}"><div class="topbar"><span class="tb-brand">${logoSvg(30)}<b>${esc(navLabel(v) || '')}</b></span>${nbHtml()}<span class="tb-me" data-more><span class="av">${esc(initials(S.user.name || S.user.username))}</span><span><b>${esc(S.user.name || S.user.username)}</b><em>${esc(S.roles[S.user.role] || S.user.role)}</em></span></span><a href="#" class="tbtn" data-pw title="\u0110\u1ed5i m\u1eadt kh\u1ea9u">${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a><a href="#" class="tbtn out" data-logout title="\u0110\u0103ng xu\u1ea5t">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a></div>${banners()}${VIEW_FN[v]()}</main>${dockHtml(v)}</div>`;
   bindCommon();
   (BIND[v] || (() => {}))();
 }
@@ -339,6 +418,7 @@ function bindCommon() {
   nbBind(); if (NB.seenQr < 0 && nbRoles()) setTimeout(nbPoll, 1500);
   root.querySelectorAll('[data-logout]').forEach(x => x.onclick = async e => { e.preventDefault(); await api('POST', '/api/logout').catch(() => {}); setToken(''); showLogin(); });
   root.querySelectorAll('[data-pw]').forEach(x => x.onclick = e => { e.preventDefault(); pwModal(); });
+  root.querySelectorAll('[data-more]').forEach(x => x.onclick = e => { e.preventDefault(); if (innerWidth <= 760 || x.tagName === 'A') moreSheet(); });
   root.querySelectorAll('[data-new]').forEach(x => x.onclick = () => bookingForm());
   root.querySelectorAll('[data-open]').forEach(x => x.onclick = () => detailModal(+x.dataset.open));
 }
@@ -2717,6 +2797,35 @@ function bindReport() {
 }
 
 /* ============ C\u00e0i \u0111\u1eb7t ============ */
+function themeForm() {
+  const th = S.settings.theme || {}, cur = String(th.accent || THEME_DEF).toLowerCase(), n = Math.max(3, Math.min(5, +th.dock || 4));
+  const items = dockKeys(), opts = VIEWS.map(([k, l]) => [k, l]);
+  return `<form class="panel" id="sth"><h2>M\u00e0u ch\u1ee7 \u0111\u1ea1o</h2><div class="sub">Ch\u1ecdn m\u1ed9t b\u1ea3ng m\u00e0u ho\u1eb7c m\u00e0u t\u00f9y \u00fd. M\u00e0u \u0111\u01b0\u1ee3c d\u00f9ng cho to\u00e0n b\u1ed9 ph\u1ea7n m\u1ec1m: n\u00fat, menu, th\u1ebb s\u1ed1 li\u1ec7u, bi\u1ec3u \u0111\u1ed3, bi\u1ec3u t\u01b0\u1ee3ng v\u00e0 m\u00e0n h\u00ecnh \u0111\u0103ng nh\u1eadp, cho m\u1ecdi ng\u01b0\u1eddi d\u00f9ng. B\u1ea5m th\u1eed \u0111\u1ec3 xem tr\u01b0\u1edbc, r\u1ed3i b\u1ea5m L\u01b0u.</div>
+    <div class="th-grid">${THEMES.map(([nm, h]) => `<button type="button" class="th-sw ${cur === h ? 'on' : ''}" data-th="${h}" style="--sw:${h}" title="${nm} ${h}"><i></i><span>${nm}</span></button>`).join('')}
+      <label class="th-sw th-cus ${THEMES.some(t => t[1] === cur) ? '' : 'on'}" title="Ch\u1ecdn m\u00e0u t\u00f9y \u00fd"><i style="--sw:${cur}"><input type="color" id="th-c" value="${cur}"></i><span>M\u00e0u t\u00f9y ch\u1ecdn</span></label></div>
+    <div class="th-prev"><span class="btn pri sm">N\u00fat ch\u00ednh</span><span class="btn sm">N\u00fat ph\u1ee5</span><span class="tag th-tag">Nh\u00e3n</span><a href="#" onclick="return false">\u0110\u01b0\u1eddng d\u1eabn</a><span class="th-bar"><i></i></span><code id="th-hex">${cur}</code></div>
+    <h2 style="margin-top:20px">Thanh menu d\u01b0\u1edbi tr\u00ean \u0111i\u1ec7n tho\u1ea1i</h2><div class="sub">S\u1ed1 m\u1ee5c hi\u1ec7n \u1edf thanh d\u01b0\u1edbi m\u00e0n h\u00ecnh \u0111i\u1ec7n tho\u1ea1i; c\u00e1c m\u1ee5c c\u00f2n l\u1ea1i n\u1eb1m trong n\u00fat <b>Th\u00eam</b>. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 th\u1ea5y nh\u1eefng m\u1ee5c vai tr\u00f2 c\u1ee7a m\u00ecnh \u0111\u01b0\u1ee3c d\u00f9ng; \u00f4 \u0111\u1ec3 tr\u1ed1ng th\u00ec ph\u1ea7n m\u1ec1m t\u1ef1 ch\u1ecdn.</div>
+    <div class="fg"><label>S\u1ed1 m\u1ee5c tr\u00ean thanh d\u01b0\u1edbi<select id="th-dn">${[3, 4, 5].map(x => `<option value="${x}" ${x === n ? 'selected' : ''}>${x} m\u1ee5c + n\u00fat Th\u00eam</option>`).join('')}</select></label></div>
+    <div class="th-slots" id="th-slots">${[0, 1, 2, 3, 4].map(i => `<label class="${i < n ? '' : 'off'}">V\u1ecb tr\u00ed ${i + 1}<select data-slot="${i}"><option value="">T\u1ef1 \u0111\u1ed9ng</option>${opts.map(([k, l]) => `<option value="${k}" ${(th.dockItems || [])[i] === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="th-phone"><div class="th-ph-dock" id="th-ph">${items.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('')}<span>${MORE_ICON}<em>Th\u00eam</em></span></div><small>Xem tr\u01b0\u1edbc thanh d\u01b0\u1edbi c\u1ee7a t\u00e0i kho\u1ea3n \u0111ang \u0111\u0103ng nh\u1eadp</small></div>
+    <div class="row end"><button type="button" class="btn" data-th-reset>V\u1ec1 m\u1eb7c \u0111\u1ecbnh</button><button class="btn pri">L\u01b0u giao di\u1ec7n</button></div></form>`;
+}
+function bindThemeForm() {
+  const f = $('#sth'); if (!f) return;
+  let pick = String(((S.settings.theme || {}).accent) || THEME_DEF).toLowerCase();
+  const mark = h => { pick = h; f.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === h)); f.querySelector('.th-cus').classList.toggle('on', !THEMES.some(t => t[1] === h)); f.querySelector('.th-cus i').style.setProperty('--sw', h); $('#th-c').value = h; $('#th-hex').textContent = h; applyTheme(h); };
+  f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => mark(b.dataset.th));
+  $('#th-c').oninput = e => mark(e.target.value.toLowerCase());
+  const slots = () => [...f.querySelectorAll('[data-slot]')].map(s => s.value);
+  const prev = () => { const n = +$('#th-dn').value; f.querySelectorAll('#th-slots label').forEach((l, i) => l.classList.toggle('off', i >= n)); const save = S.settings.theme; S.settings.theme = Object.assign({}, save, { dock: n, dockItems: slots().slice(0, n) }); const ks = dockKeys(); S.settings.theme = save; $('#th-ph').innerHTML = ks.map(k => `<span>${navIcon(k)}<em>${DOCK_SHORT[k] || navLabel(k)}</em></span>`).join('') + `<span>${MORE_ICON}<em>Th\u00eam</em></span>`; };
+  $('#th-dn').onchange = prev; f.querySelectorAll('[data-slot]').forEach(s => s.onchange = prev);
+  f.querySelector('[data-th-reset]').onclick = () => { mark(THEME_DEF); $('#th-dn').value = '4'; f.querySelectorAll('[data-slot]').forEach(s => { s.value = ''; }); prev(); };
+  f.onsubmit = async e => {
+    e.preventDefault(); const n = +$('#th-dn').value;
+    try { const r = await api('PUT', '/api/settings', { theme: { accent: pick, dock: n, dockItems: slots().slice(0, n).filter(Boolean) } }); S.settings = r.settings; THEME_CUR = ''; themeUse(pick, true); toast('\u0110\u00e3 l\u01b0u giao di\u1ec7n'); render(); }
+    catch (x) { fail(x); }
+  };
+}
 function viewSettings() {
   const st = S.settings, bz = st.business, pr = st.pricing, bk = st.bank, rc = st.receipt || {};
   const known = S.banks.some(b => b[0] === bk.bin);
@@ -2732,6 +2841,7 @@ function viewSettings() {
    <datalist id="svc-groups">${[...new Set((S.services || []).map(x => x.group).concat(['Thu\u00ea xe', 'N\u01b0\u1edbc u\u1ed1ng', '\u0102n u\u1ed1ng', 'S\u1ef1 ki\u1ec7n', 'Gi\u1eb7t \u1ee7i', 'Kh\u00e1c']))].map(g => `<option value="${esc(g)}"></option>`).join('')}</datalist>
    <div class="tablewrap stick"><table class="svct"><thead><tr><th>Nh\u00f3m</th><th>T\u00ean d\u1ecbch v\u1ee5</th><th>\u0110\u01a1n v\u1ecb</th><th>Gi\u00e1 (\u20ab)</th><th>\u0110ang b\u00e1n</th><th></th></tr></thead><tbody id="svc-rows">${(S.services || []).map(svcRow).join('')}</tbody></table></div>
    <div class="row between"><button type="button" class="btn" data-svc-add>+ Th\u00eam d\u1ecbch v\u1ee5</button><button class="btn pri">L\u01b0u danh m\u1ee5c d\u1ecbch v\u1ee5</button></div></form>
+  ${themeForm()}
   <form class="panel" id="s1"><h2>Th\u00f4ng tin chung</h2>
    <div class="fg"><label>T\u00ean th\u01b0\u01a1ng hi\u1ec7u<input id="s-name" value="${esc(bz.name)}"></label><label>S\u1ed1 \u0111i\u1ec7n tho\u1ea1i / Zalo<input id="s-phone" value="${esc(bz.phone)}"></label>
    <label>\u0110\u1ecba ch\u1ec9<input id="s-addr" value="${esc(bz.address)}"></label><div class="fg"><label>Gi\u1edd nh\u1eadn ph\u00f2ng<input id="s-cin" value="${esc(bz.checkInTime)}"></label><label>Gi\u1edd tr\u1ea3 ph\u00f2ng<input id="s-cout" value="${esc(bz.checkOutTime)}"></label></div></div>
@@ -2810,7 +2920,7 @@ function svcRow(x) {
     <td><input data-f="unit" value="${esc(x.unit)}" placeholder="l\u1ea7n" style="width:90px"></td><td><input type="number" min="0" step="1000" data-f="price" value="${x.price || 0}" style="width:130px"></td>
     <td><label class="sw"><input type="checkbox" data-f="active" ${x.active ? 'checked' : ''}><i></i></label></td><td><button type="button" class="btn sm bad" data-svc-rm>X\u00f3a</button></td></tr>`;
 }
-const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']]];
+const SET_TABS = [['co-so', 'C\u01a1 s\u1edf & ph\u00f2ng', ['s8', 's6', 'lay']], ['gia', 'Gi\u00e1 & ph\u1ee5 thu', ['s3', 's4']], ['dich-vu', 'D\u1ecbch v\u1ee5', ['s9']], ['thanh-toan', 'Thanh to\u00e1n', ['s2']], ['chinh-sach', 'Ch\u00ednh s\u00e1ch & OTA', ['s11', 's12', 's13']], ['chung', 'Chung & bi\u00ean lai', ['s1', 's10', 's5', 'sdata']], ['giao-dien', 'Giao di\u1ec7n', ['sth']]];
 function settingsTabs() {
   const main = document.querySelector('main'), head = main && main.querySelector('.head');
   if (!head || main.querySelector('[data-tabs="set"]')) return;
@@ -2827,6 +2937,7 @@ function settingsTabs() {
   bindTabs(main, 'set', show);
 }
 function bindSettings() {
+  bindThemeForm();
   settingsTabs();
   const s9 = $('#s9');
   if (s9) {
@@ -3025,7 +3136,7 @@ function verBanner() {
 async function verCheck() {
   if (document.hidden) return;
   if (IS_STATIC) { try { const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (res.ok) { const j = await res.json(); VER.web = String(j.version || ''); } } catch (e) {} }
-  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); } catch (e) { if (!IS_STATIC) return; }
+  try { VER.info = await api('GET', '/api/version'); VER.at = Date.now(); if (VER.info && VER.info.accent && !S.loaded) themeUse(VER.info.accent, true); } catch (e) { if (!IS_STATIC) return; }
   document.querySelectorAll('[data-ver]').forEach(x => { x.outerHTML = verFootHtml(); });
   document.querySelectorAll('[data-ver]').forEach(x => x.onclick = e => { e.preventDefault(); verModal(); });
   verBanner();

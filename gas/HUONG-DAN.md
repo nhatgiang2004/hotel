@@ -75,9 +75,22 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 - **Apps Script chỉ cần file .gs:** khi chạy giao diện trên GitHub, trong Apps Script chỉ cần `Code` và `Qr` (cùng `appsscript.json`). Có thể xóa các file HTML `App`, `Khach`, `Menu`, `Web`, `Css`: mở link `/exec` cũ sẽ tự chuyển sang trang GitHub (đặt phòng → `dat-phong.html`, gọi món → `goimon.html`, còn lại → trang quản lý). Biên lai, mã QR đơn hàng, lịch OTA vẫn chạy trên Apps Script như cũ. Địa chỉ GitHub ghi ở hằng `GITHUB_PAGES` đầu file `Code.gs`.
 - **Báo lỗi "Không gọi được máy chủ" trên trang GitHub:** phần mềm tự kiểm tra và ghi rõ nguyên nhân: Apps Script chưa có bản mới (chưa dán `Code.gs` mới hoặc chưa triển khai *Phiên bản mới*), hoặc bản triển khai chưa đặt *Thực thi với tư cách: Tôi* và *Ai có quyền truy cập: Bất kỳ ai*, hoặc link trong `config.json` không đúng.
 
+## Giao diện điện thoại và màu chủ đạo
+
+**Trên điện thoại** (màn hình hẹp):
+- Thanh trên cùng gọn: logo, tên trang đang mở, chuông thông báo và ảnh đại diện.
+- **Thanh menu dưới** (dock) nổi ở cuối màn hình, hiện các chức năng chính kèm số việc cần xử lý (đặt phòng chờ, sự cố, món QR, món bếp). Mục đang mở được tô màu chủ đạo.
+- Nút **Thêm** (hoặc bấm ảnh đại diện) mở bảng trượt từ dưới lên gồm: các chức năng còn lại dạng ô biểu tượng, Đổi mật khẩu, Màu chủ đạo & thanh menu (quản lý), Xem website, Trang khách đặt, Mở Google Sheets, Đăng xuất và số phiên bản.
+- Trên máy tính vẫn dùng thanh menu bên trái như cũ.
+
+**Cài đặt → tab Giao diện** (tài khoản quản lý):
+- **Màu chủ đạo:** 14 bảng màu có sẵn (Xanh ngọc mặc định, Xanh biển, Xanh dương, Xanh hoàng gia, Chàm, Tím, Hồng sen, Đỏ đô, Cam đất, Vàng đồng, Xanh lá, Xanh rêu, Nâu cà phê, Than chì) hoặc **Màu tùy chọn** bất kỳ. Bấm để xem trước ngay, bấm **Lưu giao diện** để áp dụng cho mọi người dùng. Màu được dùng cho toàn bộ phần mềm: nút, menu, thẻ chào, biểu đồ, logo, thanh menu điện thoại và màn hình đăng nhập. Chế độ tối của máy tự đổi sang sắc độ sáng hơn cho dễ nhìn.
+- **Thanh menu dưới trên điện thoại:** chọn 3, 4 hoặc 5 mục (cộng nút Thêm) và mục cho từng vị trí; để "Tự động" thì phần mềm tự chọn theo vai trò. Mỗi người chỉ thấy các mục vai trò của mình được dùng. Có hình xem trước thanh menu.
+- **Về mặc định** đưa màu về Xanh ngọc và thanh menu về 4 mục tự động.
+
 ## Phiên bản phần mềm (tránh chạy bản cũ)
 
-- Số phiên bản (dạng `2026.12.09.2`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
+- Số phiên bản (dạng `2026.12.09.3`) hiện ở **góc dưới thanh menu bên trái**, dưới **màn hình đăng nhập** và cuối **trang khách gọi món**. Mỗi lần cập nhật code, số này tăng lên.
 - Chấm màu cạnh số phiên bản: **xanh "mới nhất"** là đang chạy đúng bản mới; **đỏ "bản cũ"** hoặc **"có bản mới"** là cần xử lý. Bấm vào để xem chi tiết (phiên bản trên máy chủ, bản mới nhất từng chạy, link đang mở là link chính thức hay không).
 - Phần mềm tự kiểm tra khi đăng nhập và mỗi 5 phút, rồi hiện dải cảnh báo ở cuối màn hình:
   - **"Đã có phiên bản mới …"**: bạn vừa triển khai bản mới nhưng tab này mở từ trước → bấm **Tải lại trang**.
