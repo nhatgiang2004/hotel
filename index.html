@@ -1233,6 +1233,13 @@ nav a.on{font-weight:800}
 .dock a .ni{stroke-width:2.2}
 .ms-grid a{font-weight:700;color:var(--ink)}
 .ms-list a{font-weight:700}
+@media (max-width:760px){
+  .dock a{font-size:11.5px!important;font-weight:800!important;color:var(--ink-2);letter-spacing:-.01em!important}
+  .dock a .ni{width:24px;height:24px;stroke-width:2.3}
+  .dock a.on{color:var(--accent)}
+  .dock.n6 a{font-size:10px!important;letter-spacing:-.03em!important}
+  .dock.n6 a .ni{width:22px;height:22px}
+}
 </style>
 
 </head>
@@ -1271,7 +1278,7 @@ const STATIC_API = "https:\/\/script.google.com\/macros\/s\/AKfycbywdbrCiOHwIp5C
 const IS_STATIC = !!STATIC_API;
 const BASE_URL = "https:\/\/script.google.com\/macros\/s\/AKfycbywdbrCiOHwIp5CnKkCFy-Zn6HTaJTppV6bZq_q_WB7vwdl5ZgkOnYfmiy564BV9XvG\/exec";
 const START_VIEW = IS_STATIC ? (new URLSearchParams(location.search).get('v') || '') : '';
-const APP_VER = "2026.12.09.4";
+const APP_VER = "2026.12.09.5";
 'use strict';
 /* H\u01b0\u1eddng \u0110\u1ed7 PMS \u2013 giao di\u1ec7n nh\u00e2n vi\u00ean */
 
