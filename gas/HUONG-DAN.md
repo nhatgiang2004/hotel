@@ -64,7 +64,9 @@ Mỗi lần bấm **Triển khai → Tùy chọn triển khai mới**, Google t�
 
 Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệu vẫn nằm trên Google Sheets:
 
-- Trang quản lý: `https://nhatgiang2004.github.io/hotel/` · Khách đặt phòng: `…/hotel/dat-phong.html` · Khách gọi món: `…/hotel/goimon.html`.
+- **Website giới thiệu (trang chủ):** `https://nhatgiang2004.github.io/hotel/` · **Trang quản lý:** `…/hotel/quan-tri.html` · Khách đặt phòng: `…/hotel/dat-phong.html` · Khách gọi món: `…/hotel/goimon.html`.
+- Website trên GitHub lấy nội dung, ảnh, giá, phòng trống từ mục **Website** trong phần mềm như bản Apps Script (`?trang=web`). Nút **Đặt phòng** mở `dat-phong.html`, nút **Đăng nhập quản trị** mở `quan-tri.html`. Nên điền **Website → Chung → Địa chỉ website** là `https://nhatgiang2004.github.io/hotel/` để nút "Về trang chủ" trên trang đặt phòng quay về đây.
+- Biểu tượng đã cài trên điện thoại từ trước vẫn mở thẳng trang quản lý.
 - Ưu điểm: không còn dòng chữ và nút "Báo cáo sai phạm" của Google; cài biểu tượng lên điện thoại đúng logo, mở toàn màn hình như ứng dụng; thông báo hệ thống của trình duyệt hoạt động; in ấn và tải file ổn định hơn.
 - Trang GitHub gọi về Apps Script qua hàm `doPost` (có từ bản 2026.12.09.1), nên **phải dán `Code.gs` mới và triển khai Phiên bản mới** thì trang GitHub mới đăng nhập được.
 - Bật một lần: trên GitHub, **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.

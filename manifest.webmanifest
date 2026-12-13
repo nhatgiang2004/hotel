@@ -2,7 +2,7 @@
   "name": "Hường Đỗ – Quản lý khách sạn, homestay, nhà hàng",
   "short_name": "Hường Đỗ Hotel",
   "lang": "vi",
-  "start_url": "./",
+  "start_url": "quan-tri.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fc",

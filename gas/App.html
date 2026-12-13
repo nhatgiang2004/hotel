@@ -388,7 +388,7 @@ function moreSheet() {
     <div class="ms-list">
       <a href="#" data-pw>${footIcon('key', 'ti')}<span>\u0110\u1ed5i m\u1eadt kh\u1ea9u</span></a>
       ${S.user.role === 'admin' ? `<a href="${esc(viewHref('cai-dat'))}" data-v="cai-dat" data-thgo>${footIcon('globe', 'ti')}<span>M\u00e0u ch\u1ee7 \u0111\u1ea1o &amp; thanh menu</span></a>` : ''}
-      <a href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Xem website</span></a>
+      <a href="${esc(S.siteUrl || (IS_STATIC ? './' : BASE_URL + '?trang=web'))}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Xem website</span></a>
       ${S.publicBooking ? `<a href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe', 'ti')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span></a>` : ''}
       ${S.sheetUrl ? `<a href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet', 'ti')}<span>M\u1edf Google Sheets</span></a>` : ''}
       <a href="#" data-logout class="bad">${footIcon('out', 'ti')}<span>\u0110\u0103ng xu\u1ea5t</span></a>
@@ -410,7 +410,7 @@ function render() {
   $('#root').innerHTML = `<div class="app side-${((S.settings || {}).theme || {}).side === 'dark' ? 'dark' : 'light'}"><aside class="side"><div class="brand">${logoHtml(38)}<div class="bt"><b>${esc((S.settings.business || {}).name || 'H\u01b0\u1eddng \u0110\u1ed7')}</b><span>Qu\u1ea3n l\u00fd l\u01b0u tr\u00fa \u00b7 ${S.properties.length} c\u01a1 s\u1edf</span></div></div>
   <nav>${VIEWS.filter(allowed).map(([k, l]) => `<a href="${esc(viewHref(k))}" data-v="${k}" class="${k === v ? 'on' : ''}">${navIcon(k)}<span class="nl">${l}</span>${navBadge(k)}</a>`).join('')}</nav>
   <div class="foot">
-   <a class="fl" href="${esc(S.siteUrl || BASE_URL + '?trang=web')}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
+   <a class="fl" href="${esc(S.siteUrl || (IS_STATIC ? './' : BASE_URL + '?trang=web'))}" target="_blank" rel="noopener">${footIcon('globe')}<span>Xem website</span>${footIcon('ext', 'x')}</a>
    ${S.publicBooking ? `<a class="fl" href="${bookHref()}" target="_blank" rel="noopener">${footIcon('globe')}<span>Trang kh\u00e1ch \u0111\u1eb7t</span>${footIcon('ext', 'x')}</a>` : ''}
    ${S.sheetUrl ? `<a class="fl" href="${S.sheetUrl}" target="_blank" rel="noopener">${footIcon('sheet')}<span>M\u1edf Google Sheets</span>${footIcon('ext', 'x')}</a>` : ''}
    ${verFootHtml()}

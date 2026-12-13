@@ -323,8 +323,10 @@ footer .adm svg{width:16px;height:16px}
 <body>
 <div id="root"><div class="loading"><i></i>&#x110;ang t&#x1ea3;i&#x2026;</div></div>
 <script>
+const STATIC_API = '';
 const BASE_URL = <?!= JSON.stringify(baseUrl).split('/').join('\\/') ?>;
-const ADMIN_URL = BASE_URL;
+const ADMIN_URL = STATIC_API ? 'quan-tri.html' : BASE_URL;
+if (STATIC_API) { try { if (matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).has('v')) location.replace('quan-tri.html' + location.search); } catch (e) {} }
 const LOGO_IMG = '';
 const W = { data: null, view: 'home', prop: null, search: null, lb: null, slide: 0, menu: false };
 const $ = s => document.querySelector(s);
@@ -343,8 +345,10 @@ const tel = () => (D().site.hotline || '').replace(/\s+/g, '');
 
 function api(method, path, body) {
   return new Promise((resolve, reject) => {
-    google.script.run.withSuccessHandler(t => { let r; try { r = JSON.parse(t); } catch (e) { return reject(new Error('Ph\u1ea3n h\u1ed3i kh\u00f4ng h\u1ee3p l\u1ec7')); } if (r.ok) resolve(r.data); else reject(new Error(r.error || 'C\u00f3 l\u1ed7i x\u1ea3y ra')); })
-      .withFailureHandler(e => reject(new Error((e && e.message) || 'Kh\u00f4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c'))).rpc('', method, path, {}, body || null);
+    const ok = t => { let r; try { r = JSON.parse(t); } catch (e) { return reject(new Error('Ph\u1ea3n h\u1ed3i kh\u00f4ng h\u1ee3p l\u1ec7')); } if (r.ok) resolve(r.data); else reject(new Error(r.error || 'C\u00f3 l\u1ed7i x\u1ea3y ra')); };
+    const bad = e => reject(new Error((e && e.message) || 'Kh\u00f4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c'));
+    if (STATIC_API) fetch(STATIC_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: '', method, path, query: {}, body: body || null }), redirect: 'follow', cache: 'no-store' }).then(x => x.text()).then(ok, () => bad(new Error('Kh\u00f4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c m\u00e1y ch\u1ee7, vui l\u00f2ng th\u1eed l\u1ea1i sau \u00edt ph\u00fat')));
+    else google.script.run.withSuccessHandler(ok).withFailureHandler(bad).rpc('', method, path, {}, body || null);
   });
 }
 
@@ -426,9 +430,9 @@ function boot() {
 }
 const D = () => W.data;
 function bookUrl(o) {
-  const q = ['trang=dat-phong'];
+  const q = STATIC_API ? [] : ['trang=dat-phong'];
   Object.keys(o || {}).forEach(k => { if (o[k] !== undefined && o[k] !== '') q.push(k + '=' + encodeURIComponent(o[k])); });
-  return BASE_URL + '?' + q.join('&');
+  return (STATIC_API ? 'dat-phong.html' : BASE_URL) + (q.length ? '?' + q.join('&') : '');
 }
 const priceFrom = p => (p.kind === 'whole' ? p.priceWhole : p.kind === 'room' ? p.priceRoom : (p.priceRoom || p.priceWhole));
 const priceUnit = p => (p.kind === 'whole' ? '/c\u0103n/\u0111\u00eam' : '/ph\u00f2ng/\u0111\u00eam');

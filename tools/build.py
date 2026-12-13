@@ -4,7 +4,8 @@
     python3 tools/build.py
 
 Đọc config.json (link Apps Script /exec) và gas/*.html, ghi ra:
-  index.html      trang quản lý (đăng nhập nhân viên)
+  index.html      website giới thiệu (trang chủ cho khách)
+  quan-tri.html   trang quản lý (đăng nhập nhân viên)
   dat-phong.html  trang khách tự đặt phòng
   goimon.html     trang khách gọi món qua QR
   version.json    số phiên bản, để trang đang mở biết có bản mới
@@ -73,7 +74,17 @@ def main():
     a = sub(a, "<?!= JSON.stringify(appVer || '') ?>", json.dumps(ver), 'App.html')
     if '<?' in a:
         sys.exit('Lỗi: App.html còn thẻ mẫu <? ?> chưa thay')
-    write('index.html', a)
+    write('quan-tri.html', a)
+
+    # Website giới thiệu (trang chủ)
+    w = read('Web.html')
+    w = sub(w, '<base target="_top">\n', '', 'Web.html')
+    w = sub(w, '<meta charset="utf-8">', '<meta charset="utf-8">' + head(cfg.get('siteTitle', name + ' Hotel – Homestay')) + '<meta name="description" content="' + esc(cfg.get('siteDescription', 'Khách sạn, homestay và villa FLC Sầm Sơn – đặt phòng trực tuyến, xem phòng trống và giá.')) + '">', 'Web.html')
+    w = sub(w, "const STATIC_API = '';", 'const STATIC_API = ' + js_str(url) + ';', 'Web.html')
+    w = sub(w, "<?!= JSON.stringify(baseUrl).split('/').join('\\\\/') ?>", js_str(url), 'Web.html')
+    if '<?' in w:
+        sys.exit('Lỗi: Web.html còn thẻ mẫu <? ?> chưa thay')
+    write('index.html', w)
 
     # Trang khách đặt phòng
     k = read('Khach.html')
@@ -101,7 +112,7 @@ def main():
     write('version.json', json.dumps({'version': ver}, ensure_ascii=False) + '\n')
     write('manifest.webmanifest', json.dumps({
         'name': cfg.get('fullName', name), 'short_name': name, 'lang': 'vi',
-        'start_url': './', 'scope': './', 'display': 'standalone',
+        'start_url': 'quan-tri.html', 'scope': './', 'display': 'standalone',
         'background_color': '#f3f6fc', 'theme_color': theme,
         'icons': [
             {'src': 'icon/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
@@ -109,7 +120,7 @@ def main():
             {'src': 'icon/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
         ],
     }, ensure_ascii=False, indent=2) + '\n')
-    print('Đã tạo index.html, dat-phong.html, goimon.html, version.json, manifest.webmanifest · phiên bản', ver)
+    print('Đã tạo index.html, quan-tri.html, dat-phong.html, goimon.html, version.json, manifest.webmanifest · phiên bản', ver)
 
 
 if __name__ == '__main__':

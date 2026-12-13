@@ -4,15 +4,16 @@ Giao diện chạy trên **GitHub Pages**, dữ liệu và xử lý vẫn nằm 
 
 | Trang | Địa chỉ |
 |---|---|
-| Quản lý (nhân viên đăng nhập) | https://nhatgiang2004.github.io/hotel/ |
+| Website giới thiệu (trang chủ) | https://nhatgiang2004.github.io/hotel/ |
+| Quản lý (nhân viên đăng nhập) | https://nhatgiang2004.github.io/hotel/quan-tri.html |
 | Khách tự đặt phòng | https://nhatgiang2004.github.io/hotel/dat-phong.html |
 | Khách gọi món qua QR | https://nhatgiang2004.github.io/hotel/goimon.html |
 
 ## Cấu trúc kho
 
 - `gas/` – mã nguồn Apps Script (dán vào dự án Apps Script: `Code`, `Qr`, `App`, `Css`, `Khach`, `Menu`, `Web`). `gas/HUONG-DAN.md` là hướng dẫn sử dụng đầy đủ.
-- `config.json` – link ứng dụng web Apps Script (`…/exec`) mà các trang trên GitHub gọi tới.
-- `tools/build.py` – tạo `index.html`, `dat-phong.html`, `goimon.html`, `version.json`, `manifest.webmanifest` từ `gas/`.
+- `config.json` – link ứng dụng web Apps Script (`…/exec`) mà các trang trên GitHub gọi tới; `siteTitle`, `siteDescription` là tiêu đề và mô tả website (hiện trên Google, Zalo, Facebook khi chia sẻ link).
+- `tools/build.py` – tạo `index.html` (website), `quan-tri.html`, `dat-phong.html`, `goimon.html`, `version.json`, `manifest.webmanifest` từ `gas/`.
 - `.github/workflows/build.yml` – mỗi lần đưa file mới vào `gas/` (hoặc sửa `config.json`), GitHub tự chạy `build.py` và cập nhật các trang.
 - `icon/` – biểu tượng ứng dụng (cài lên màn hình điện thoại).
 

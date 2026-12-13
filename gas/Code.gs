@@ -1028,7 +1028,7 @@ function route(method, pattern, roles, fn) {
   ROUTES.push({ method, re, keys, roles, fn });
 }
 /* PHIEN BAN: tang moi lan cap nhat code. Hien o goc duoi thanh menu, man hinh dang nhap, trang goi mon. */
-const APP_VERSION = '2026.12.09.10';
+const APP_VERSION = '2026.12.13';
 /* \u0110\u1ecba ch\u1ec9 giao di\u1ec7n tr\u00ean GitHub Pages. Khi Apps Script ch\u1ec9 c\u00f2n file .gs (kh\u00f4ng c\u00f3 App, Khach, Menu, Web, Css), m\u1edf link /exec s\u1ebd chuy\u1ec3n sang \u0111\u00e2y. */
 const GITHUB_PAGES = 'https://nhatgiang2004.github.io/hotel/';
 const APP_BUILD = '09/12/2026';
@@ -3054,8 +3054,8 @@ function doGet(e) {
   catch (x) {
     /* Kh\u00f4ng c\u00f3 file HTML trong Apps Script: giao di\u1ec7n ch\u1ea1y tr\u00ean GitHub Pages */
     const qs = Object.keys(p).filter(k => k !== 'trang').map(k => encodeURIComponent(k) + '=' + encodeURIComponent(p[k])).join('&');
-    const file = page === 'Khach' ? 'dat-phong.html' : page === 'Menu' ? 'goimon.html' : '';
-    const dest = page === 'Web' && w.siteUrl ? w.siteUrl : GITHUB_PAGES + file + (qs ? '?' + qs : '');
+    const file = page === 'Khach' ? 'dat-phong.html' : page === 'Menu' ? 'goimon.html' : page === 'Web' ? '' : 'quan-tri.html';
+    const dest = GITHUB_PAGES + file + (qs ? '?' + qs : '');
     return HtmlService.createHtmlOutput('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui,sans-serif;display:flex;min-height:90vh;align-items:center;justify-content:center;background:#f3f6fc">'
       + '<div style="text-align:center;padding:24px"><p style="color:#36415a">Ph\u1ea7n m\u1ec1m \u0111\u00e3 chuy\u1ec3n sang \u0111\u1ecba ch\u1ec9 m\u1edbi.</p><a href="' + hx(dest) + '" target="_top" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#0b4fb3;color:#fff;font-weight:700;text-decoration:none">M\u1edf trang</a></div>'
       + '<script>try{window.top.location.replace(' + JSON.stringify(dest) + ')}catch(e){}</script></body></html>')
