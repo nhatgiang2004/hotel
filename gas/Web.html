@@ -318,6 +318,7 @@ footer .adm svg{width:16px;height:16px}
   footer .in{grid-template-columns:1fr}footer{padding-bottom:110px}
   .gal{grid-auto-rows:140px}
 }
+.hd-adm{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:13.5px;margin-right:2px}.hd-adm svg{width:16px;height:16px}.hd-adm:hover{background:var(--brand-soft)}@media (max-width:700px){.hd-adm span{display:none}.hd-adm{padding:7px 9px}}
 </style>
 </head>
 <body>
@@ -326,7 +327,7 @@ footer .adm svg{width:16px;height:16px}
 const STATIC_API = '';
 const BASE_URL = <?!= JSON.stringify(baseUrl).split('/').join('\\/') ?>;
 const ADMIN_URL = STATIC_API ? 'quan-tri.html' : BASE_URL;
-if (STATIC_API) { try { if (matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).has('v')) location.replace('quan-tri.html' + location.search); } catch (e) {} }
+if (STATIC_API) { try { const qs = new URLSearchParams(location.search); if (!qs.has('web') && (matchMedia('(display-mode: standalone)').matches || navigator.standalone || qs.has('v') || localStorage.getItem('hd_token') || sessionStorage.getItem('hd_token'))) location.replace('quan-tri.html' + location.search); } catch (e) {} }
 const LOGO_IMG = '';
 const W = { data: null, view: 'home', prop: null, search: null, lb: null, slide: 0, menu: false };
 const $ = s => document.querySelector(s);
@@ -449,7 +450,7 @@ function header() {
   return `<header class="top ${solid ? 'solid' : ''}"><div class="wrap in">
     <a class="logo" href="#" data-go="home"><i>${logoMark()}</i><span>${esc(d.site.title)}<small>${esc(d.business.address || '')}</small></span></a>
     <nav class="main">${items.map(([k, l]) => `<button data-go="${k}">${l}</button>`).join('')}</nav>
-    <div class="hd-act">${d.site.hotline ? `<a class="hd-tel" href="tel:${esc(tel())}">${icon('phone')}${esc(d.site.hotline)}</a>` : ''}${d.bookingOn ? `<a class="btn pri sm" href="${esc(bookUrl({}))}">\u0110\u1eb7t ph\u00f2ng</a>` : ''}
+    <div class="hd-act">${d.site.hotline ? `<a class="hd-tel" href="tel:${esc(tel())}">${icon('phone')}${esc(d.site.hotline)}</a>` : ''}${STATIC_API ? `<a class="hd-adm" href="${esc(ADMIN_URL)}" title="\u0110\u0103ng nh\u1eadp qu\u1ea3n l\u00fd">${icon('lock')}<span>Qu\u1ea3n l\u00fd</span></a>` : ''}${d.bookingOn ? `<a class="btn pri sm" href="${esc(bookUrl({}))}">\u0110\u1eb7t ph\u00f2ng</a>` : ''}
     <button class="menu-btn" data-menu aria-label="M\u1edf menu">${icon(W.menu ? 'x' : 'menu')}</button></div></div></header>
     ${W.menu ? `<div class="mnav">${items.map(([k, l]) => `<button data-go="${k}">${l}</button>`).join('')}</div>` : ''}`;
 }

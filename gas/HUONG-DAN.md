@@ -66,7 +66,7 @@ Giao diện có thể chạy trên GitHub thay vì trang Apps Script, dữ liệ
 
 - **Website giới thiệu (trang chủ):** `https://nhatgiang2004.github.io/hotel/` · **Trang quản lý:** `…/hotel/quan-tri.html` · Khách đặt phòng: `…/hotel/dat-phong.html` · Khách gọi món: `…/hotel/goimon.html`.
 - Website trên GitHub lấy nội dung, ảnh, giá, phòng trống từ mục **Website** trong phần mềm như bản Apps Script (`?trang=web`). Nút **Đặt phòng** mở `dat-phong.html`, nút **Đăng nhập quản trị** mở `quan-tri.html`. Nên điền **Website → Chung → Địa chỉ website** là `https://nhatgiang2004.github.io/hotel/` để nút "Về trang chủ" trên trang đặt phòng quay về đây.
-- Biểu tượng đã cài trên điện thoại từ trước vẫn mở thẳng trang quản lý.
+- Máy đã đăng nhập phần mềm (có tích *Ghi nhớ đăng nhập*) mở `…/hotel/` sẽ tự vào thẳng trang quản lý; khách chưa đăng nhập thấy website. Biểu tượng đã cài trên điện thoại cũng mở thẳng trang quản lý. Trên website có nút **Quản lý** ở góc trên. Muốn xem website trên máy đã đăng nhập: dùng nút *Xem website* trong phần mềm (`…/hotel/?web=1`).
 - Ưu điểm: không còn dòng chữ và nút "Báo cáo sai phạm" của Google; cài biểu tượng lên điện thoại đúng logo, mở toàn màn hình như ứng dụng; thông báo hệ thống của trình duyệt hoạt động; in ấn và tải file ổn định hơn.
 - Trang GitHub gọi về Apps Script qua hàm `doPost` (có từ bản 2026.12.09.1), nên **phải dán `Code.gs` mới và triển khai Phiên bản mới** thì trang GitHub mới đăng nhập được.
 - Bật một lần: trên GitHub, **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
